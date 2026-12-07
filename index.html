@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nextfilter Prüfbericht</title>
+<meta name="theme-color" content="#4f4f4f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+/* VOICE: ruhiges Werkzeug für die Halle – große Ziele, klare Zustände, keine Deko
+   IDEA: das Prüfprotokoll auf dem Klemmbrett, Anlage für Anlage abgehakt
+   PICTURE: die Anlagenliste selbst mit Fortschritt, danach die Checkliste
+   COLOUR and TYPE: Nextfilter-Grau #4f4f4f, Grün #c4e318 als Akzent, Orange für Mängel; Inter
+   LAYOUT: eine Spalte bis 1100px, Karten-Raster in der Übersicht, Abschnitts-Leiste oben im Bericht */
+:root{color-scheme:light;--bg:#f3f4f0;--card:#ffffff;--ink:#272727;--mut:#5f5f5b;--line:#e2e2dc;--g:#c4e318;--gd:#3d4a05;--gbg:#eef6c8;--bad:#9a3a0b;--badbg:#fde6d6;--head:#4f4f4f;--sel:#272727}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+header.top{position:sticky;top:0;z-index:20;background:var(--head);color:#fff;display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px);min-height:62px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}.logo i{width:10px;height:26px;background:var(--g);border-radius:3px;display:block}
+.top .t{flex:1;font-size:14px;color:#dcdcdc}.top .t b{color:#fff;font-size:16px;display:block}
+.pill{font-size:13px;padding:6px 12px;border-radius:20px;background:#3a3a3a;color:#fff;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.pill i{width:9px;height:9px;border-radius:5px;background:#999;display:block}.pill.ok i{background:var(--g)}.pill.wait i{background:#ffb84d}.pill.off i{background:#ff7a59}
+.iconbtn{width:46px;height:46px;border-radius:12px;border:0;background:#3a3a3a;color:#fff;display:grid;place-items:center;flex:none}
+main{max-width:1100px;margin:0 auto;padding:18px max(3vw,14px) 120px}
+h1{font-size:26px;line-height:1.1;margin:0 0 4px;text-wrap:balance}h2{font-size:18px;margin:0}
+.muted{color:var(--mut);font-size:14px}
+.card{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--sel);background:transparent;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.pri{background:var(--g);border-color:var(--g);color:#1d1d1d}.btn.dark{background:var(--head);border-color:var(--head);color:#fff}.btn.sm{min-height:40px;padding:0 12px;font-size:14px}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #6aa0ff;outline-offset:2px}
+input.f,textarea.f,select.f{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);font-size:16px}
+textarea.f{min-height:84px;resize:vertical}
+label.l{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mut)}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.prog b{display:block;height:100%;background:var(--g)}
+.an{display:flex;flex-direction:column;gap:8px;text-align:left;border:2px solid var(--line);cursor:pointer;min-height:150px}
+.an .nm{font-size:19px;font-weight:700;line-height:1.15}.an .ty{font-size:13px;color:var(--mut)}
+.st{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap;align-self:flex-start}
+.st.offen{background:var(--line);color:var(--mut)}.st.arbeit{background:#fff1c9;color:#6b5000}.st.fertig{background:var(--gbg);color:var(--gd)}
+.an.fertig{border-color:var(--g)}.an.arbeit{border-color:#e6c25c}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-size:15px;font-weight:500}
+.chip.on{background:var(--sel);border-color:var(--sel);color:var(--bg)}
+.secnav{position:sticky;top:62px;z-index:10;background:var(--bg);padding:10px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.secnav button{flex:none;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}
+.secnav button em{font-style:normal;font-size:12px;padding:1px 7px;border-radius:9px;background:var(--line)}
+.secnav button em.ok{background:var(--gbg);color:var(--gd)}.secnav button em.bad{background:var(--badbg);color:var(--bad)}
+section.sec{scroll-margin-top:120px;margin-top:18px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item .il{font-weight:600;font-size:16px;flex:1 1 200px}
+.opts{display:flex;gap:6px}
+.opt{min-width:84px;min-height:46px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px;padding:0 10px}
+.opt.on{background:var(--g);border-color:#9db512;color:#1d1d1d}.opt.on.b{background:var(--badbg);border-color:var(--bad);color:var(--bad)}.opt.on.n{background:var(--line);border-color:var(--mut);color:var(--ink)}
+.defect{flex-basis:100%;background:var(--badbg);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.defect input{flex:1 1 220px}
+.warn{flex-basis:100%;background:var(--badbg);color:var(--bad);border-radius:10px;padding:10px 12px;font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.nums .hint{font-weight:400;color:var(--mut);font-size:12px}
+.ph{display:flex;gap:8px;flex-wrap:wrap}.ph figure{margin:0;position:relative}.ph img{width:96px;height:72px;object-fit:cover;border-radius:8px;display:block}
+.ph figure button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:14px;border:0;background:#222;color:#fff;font-size:15px}
+.photo{position:relative;overflow:hidden}.photo input{position:absolute;inset:0;opacity:0;font-size:0;cursor:pointer}
+.last{background:var(--gbg);border-radius:10px;padding:10px 12px;font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:10px max(3vw,14px) calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:space-between;align-items:center}
+.pad{width:100%;height:170px;border:2px dashed var(--line);border-radius:12px;background:#fafaf7;touch-action:none;display:block}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut)}
+.note{background:#fff7d6;color:#5a4500;border-radius:10px;padding:10px 12px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:50;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:grid;place-items:center;padding:16px}.modal .card{max-width:520px;width:100%}
+.scroll{overflow-x:auto}.ptab td{padding:6px 6px;vertical-align:middle}.ptab td:first-child{width:40%}.ptab .f{min-height:44px}.hint{font-weight:400;color:var(--mut);font-size:12px}
+@media(max-width:600px){.opt{min-width:64px}.top .t{flex-basis:100%;order:3}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><i></i>nextfilter</div>
+  <div class="t" id="ht"><b>Nextfilter Prüfbericht</b></div>
+  <div class="pill" id="sync"><i></i><span>Wird geladen …</span></div>
+</header>
+<main id="app"><p class="muted">Wird geladen …</p></main>
+<div id="bar"></div>
+<script>
+{
+let KUNDE={},ANL=[],LAST={};
+const CU3='Control Unit 3',S7='Siemens S7',H2F='FilterCube 2H + FVS',H4F='FilterCube 4H + FVS';
+const RR='Rohrleitungen bauseits reinigen – erhöhte Brandgefahr',FVSV='FVS stark verschmutzt – muss gereinigt werden',FVSW='FVS Wasserstand sehr niedrig – muss befüllt werden',FASS='Fassentleerung (Gehäuse) muss gereinigt werden';
+const YN=['Ja','Nein'],ION=['i.O.','n.O.','entfällt'],IO2=['i.O.','n.O.'],YNE=['Ja','Nein','entfällt'];
+const it=(k,l,o,g,b,x)=>Object.assign({k,l,o,g,b},x||{});
+const SECS=[
+ {id:'s1',t:'1. Filtergehäuse',items:[it('zug','Zugänglichkeit',YN,'Ja',['Nein']),it('undicht','Undichtigkeiten',YN,'Nein',['Ja']),it('oeffn','Wartungsöffnungen',ION,'i.O.',['n.O.']),it('tuer','Türen / Dichtungen',ION,'i.O.',['n.O.']),it('ranschl','Rohrleitungsanschlüsse',ION,'i.O.',['n.O.'])]},
+ {id:'s2',t:'2. Steuerung',items:[it('ventile','Abreinigungsventile',ION,'i.O.',['n.O.']),it('mess1','Messschläuche unbeschädigt',YN,'Ja',['Nein']),it('mess2','Messschläuche korrekt verlegt',YN,'Ja',['Nein']),it('motor','Motorregelung vorhanden',YN,'Ja',[])]},
+ {id:'s3',t:'3. Gebläse',items:[it('gmech','Mechanische Beschädigung',YN,'Nein',['Ja']),it('gfkt','Funktionsfähig',YN,'Ja',['Nein']),it('gel','Elektrischer Anschluss',IO2,'i.O.',['n.O.']),it('gdicht','Undichtigkeiten',YN,'Nein',['Ja']),it('gdreh','Drehrichtung',IO2,'i.O.',['n.O.'])]},
+ {id:'s4',t:'4. Filtereinsätze',items:[it('fmech','Mechanische Beschädigung',YN,'Nein',['Ja']),it('befest','Befestigung',IO2,'i.O.',['n.O.']),it('nach','Nachfilter vorhanden',YN,'Nein',[]),it('orig','Originalbestückung',YN,'Nein',[])]},
+ {id:'s5',t:'5. Anlagenkomponenten',items:[it('erf','Erfassungselemente',ION,'i.O.',['n.O.']),it('schieb','Schieber',ION,'i.O.',['n.O.']),it('rohrl','Rohrleitung',ION,'i.O.',['n.O.']),it('klapp','Klappen',ION,'i.O.',['n.O.'])]},
+ {id:'s6',t:'6. Zubehör',items:[it('voll','Vollständigkeit',YNE,'Ja',['Nein']),it('fktz','Funktionsfähigkeit',YNE,'Ja',['Nein'])]},
+ {id:'s7',t:'7. Brandschutz',items:[['ffalle','Funkenfalle'],['flab','Funkenlabyrinth'],['fvor','Funkenvorabscheider'],['psens','Partikelsensor'],['tsens','Thermosensor'],['vab','Ventilatorabschaltung'],['osig','Optische Signale'],['asig','Akustische Signale'],['dlv','Druckluftventil'],['spreng','Sprengschlauch']].map(([k,l])=>it(k,l,ION,'i.O.',['n.O.']))}
+];
+const ALLIT=SECS.reduce((a,s)=>a.concat(s.items),[]);
+const SETK=['aart','abeg','aend','aalarm','aalle','ain','vauf','vpause','vanz','nrein','skalle','prog','sn','dosv','dosm','dosd','psens','vmod','vvor'];
+const PARAMS=[['dp','Delta P (mbar)'],['ud','Unterdruck (mbar)'],['h','Betriebsstunden (h)'],['zyk','Abreinigungszyklen'],['aart','Abreinigungsart',['Automatik','Manuell','Aus']],['abeg','Abreinigungsbeginn (mbar)'],['aend','Abreinigungsende (mbar)'],['aalarm','Abreinigungsalarm (mbar)'],['aalle','Abreinigung alle'],['ain','Abreinigung in'],['vauf','Abreinigung Ventilöffnung (s)'],['vpause','Abreinigung Ventilpause (s)'],['vanz','Abreinigung Ventilanzahl'],['nrein','Nachreinigungsanzahl'],['skalle','Sichtkontrolle alle (h)'],['skin','Sichtkontrolle in (h)'],['prog','Steuerung Programmversion'],['sn','Steuerung Seriennummer'],['dosv','Dosierventil (s)'],['dosm','Dosiereinheit Modus',['Start & Abr.','Start','Aus']],['dosd','Dosierverzögerung'],['psens','Partikelsensor'],['vmod','Volumenstrommodus'],['vvor','Volumenstromvorgabe (mbar)'],['strom','Strom (A)'],['drehz','Drehzahl (Hz)']];
+const MED=['Filterpatrone','Einwegfilter','Sonstige'];
+const BEM=['Filterwechsel durchgeführt','Anlage auf Funktion geprüft','Sichtkontrolle zurückgesetzt','Reinraum (Pneumatikgehäuse) gereinigt'];
+const OFF=[RR,FVSV,FVSW,FASS,'Ein-/Ausschalter FVS defekt – tauschen'];
+const ARB=['Filterwechsel','Wartung','Service / Reparatur'];
+const app=document.getElementById('app'),bar=document.getElementById('bar'),syncEl=document.getElementById('sync');
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+let S={meta:{wareAU:'',serviceAU:'',pruefer:'Thorsten Fischedick',kundeName:'',ort:'',datum:today(),naechste:'12/2027',sigK:null,sigP:null,closed:false,updatedAt:0,dirty:false},reports:{},extra:[]};
+let view='list',cur=null,filt='alle',q='',idbOk=true,syncing=false,lastSync=0,syncErr='',urls={},API='',CODE='';
+// ---------- Speicher auf dem iPad (IndexedDB) ----------
+let idbP=new Promise((res)=>{try{const r=indexedDB.open('nf-pruefbericht',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('photos')};r.onsuccess=()=>res(r.result);r.onerror=()=>{idbOk=false;res(null)}}catch(e){idbOk=false;res(null)}});
+const mem={kv:new Map(),photos:new Map()};
+async function iget(store,key){const d=await idbP;if(!d)return mem[store].get(key);return new Promise(r=>{try{const q=d.transaction(store).objectStore(store).get(key);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)}catch(e){r(undefined)}})}
+async function iput(store,key,val){const d=await idbP;if(!d){mem[store].set(key,val);return}return new Promise(r=>{try{const t=d.transaction(store,'readwrite');t.objectStore(store).put(val,key);t.oncomplete=()=>r();t.onerror=()=>{idbOk=false;mem[store].set(key,val);r()}}catch(e){idbOk=false;mem[store].set(key,val);r()}})}
+async function idel(store,key){const d=await idbP;if(!d){mem[store].delete(key);return}try{d.transaction(store,'readwrite').objectStore(store).delete(key)}catch(e){}}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>iput('kv','state',JSON.parse(JSON.stringify(S))),300);paintSync();clearTimeout(syncT);syncT=setTimeout(syncAll,4000)}
+const anlagen=()=>ANL.concat(S.extra);
+const A=id=>anlagen().find(a=>a.id===id);
+function R(id){if(!S.reports[id])S.reports[id]={id,status:'offen',arb:['Wartung'],c:{},nt:{},w:{},bem:[],bemT:'',off:[],offT:'',rr:'',welche:'Jetzt Nextfilter',stamm:{},photos:[],updatedAt:0,dirty:false};return S.reports[id]}
+function touch(r){r.updatedAt=Date.now();r.dirty=true;if(r.status==='offen')r.status='arbeit';save()}
+function touchMeta(){S.meta.updatedAt=Date.now();S.meta.dirty=true;save()}
+const stamm=(a,r,k)=>{const v=r.stamm[k]!==undefined?r.stamm[k]:a[k];return v==null?'':v};
+const defects=r=>ALLIT.filter(i=>i.b.includes(r.c[i.k])).length;
+function secCount(r,s){const n=s.items.filter(i=>r.c[i.k]).length,b=s.items.filter(i=>i.b.includes(r.c[i.k])).length;return{n,t:s.items.length,b}}
+// ---------- Synchronisierung ----------
+let syncT;
+const to=(p,ms=25000)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms))]);
+const d2b=u=>{const bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:'image/png'})};
+const pending=()=>Object.values(S.reports).filter(r=>r.dirty).length+(S.meta.dirty?1:0);
+function paintSync(){const p=pending(),on=navigator.onLine;let cls='',txt='';
+ if(syncErr){cls='off';txt=syncErr}else if(!idbOk)txt='Achtung: Gerätespeicher nicht verfügbar';
+ else if(!on){cls='off';txt=p?`Offline · ${p} auf dem Gerät gespeichert`:'Offline · alles gespeichert'}
+ else if(p){cls='wait';txt=syncing?'Wird übertragen …':`${p} warten auf Übertragung`}
+ else{cls='ok';txt=lastSync?'Übertragen '+new Date(lastSync).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'Alles übertragen'}
+ syncEl.className='pill '+cls;syncEl.lastElementChild.textContent=txt}
+async function api(body){const r=await to(fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({code:CODE},body))}),60000);const j=await r.json();if(!j.ok)throw j;return j}
+const b2d=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(b)});
+async function upPhoto(r,p){if(p.up)return;const blob=await iget('photos',p.id);if(!blob){p.up=true;return}await api({type:'photo',id:p.id,rid:r.id,key:p.key,data:await b2d(blob)});p.up=true}
+async function syncAll(){if(syncing||!navigator.onLine||!API){paintSync();return}syncing=true;paintSync();
+ try{for(const r of Object.values(S.reports)){if(!r.dirty)continue;const stamp=r.updatedAt;
+   for(const p of r.photos)await upPhoto(r,p);
+   const body=JSON.parse(JSON.stringify(r));delete body.dirty;body.anlage=A(r.id)||null;
+   await api({type:'report',id:r.id,report:body});if(r.updatedAt===stamp)r.dirty=false}
+  if(S.meta.dirty){const stamp=S.meta.updatedAt,m=JSON.parse(JSON.stringify(S.meta));delete m.dirty;m.extra=S.extra;m.kunde=KUNDE;
+   await api({type:'meta',meta:m});if(S.meta.updatedAt===stamp)S.meta.dirty=false}
+  lastSync=Date.now();syncErr='';iput('kv','state',JSON.parse(JSON.stringify(S)))}
+ catch(e){syncErr=e&&e.error==='code'?'Zugangscode ungültig':'';console.warn('Übertragung später erneut',e)}
+ syncing=false;paintSync()}
+window.addEventListener('online',()=>{paintSync();syncAll()});window.addEventListener('offline',paintSync);
+setInterval(syncAll,30000);
+// ---------- Fotos ----------
+async function shrink(file){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+ const sc=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',0.8))}catch(e){return file}finally{URL.revokeObjectURL(url)}}
+async function photoUrl(p){if(urls[p.id])return urls[p.id];const b=await iget('photos',p.id);if(b){urls[p.id]=URL.createObjectURL(b);return urls[p.id]}if(p.assetId)return '/_blob/'+p.assetId;return ''}
+function paintPhotos(){document.querySelectorAll('img[data-pid]').forEach(async img=>{const r=S.reports[img.dataset.rid];const p=r&&r.photos.find(x=>x.id===img.dataset.pid);if(p)img.src=await photoUrl(p)})}
+function photoStrip(r,key){const ps=r.photos.filter(p=>p.key===key);return ps.length?`<div class="ph">${ps.map(p=>`<figure><img data-rid="${esc(r.id)}" data-pid="${esc(p.id)}" alt="Foto"><button data-a="delphoto" data-id="${esc(p.id)}" aria-label="Foto löschen">×</button></figure>`).join('')}</div>`:''}
+const photoBtn=(key,label)=>`<span class="btn sm photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${label}<input type="file" accept="image/*" data-photo="${esc(key)}" aria-label="${esc(label)}"></span>`;
+// ---------- Ansichten ----------
+function render(){if(view==='setup')return;if(view==='report'&&cur&&A(cur))renderReport();else if(view==='done')renderDone();else{view='list';renderList()}paintPhotos();paintSync()}
+function renderList(){const all=anlagen(),done=all.filter(a=>R(a.id).status==='fertig').length;
+ document.getElementById('ht').innerHTML='<b>Wartung '+esc(KUNDE.kurz||KUNDE.name||'')+'</b>'+esc(S.meta.datum);
+ const list=all.filter(a=>{const st=R(a.id).status;if(filt==='offen'&&st==='fertig')return false;if(filt==='fertig'&&st!=='fertig')return false;if(q&&!(a.name+' '+a.mnr+' '+a.typ).toLowerCase().includes(q.toLowerCase()))return false;return true});
+ app.innerHTML=`
+ <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:12px">
+  <div><h1>${done} von ${all.length} Anlagen fertig</h1><div class="muted">${esc(KUNDE.name)} · ${esc(KUNDE.ap)}</div></div>
+  <button class="btn dark" data-a="go" data-v="done">Abschluss &amp; Unterschrift</button>
+ </div>
+ <div class="prog" style="margin-bottom:16px"><b style="width:${all.length?done/all.length*100:0}%"></b></div>
+ <details class="card" style="margin-bottom:14px" ${S.meta.serviceAU?'':'open'}><summary style="font-weight:600;min-height:30px;cursor:pointer">Auftrag: Ware-AU ${esc(S.meta.wareAU||'–')} · Service-AU ${esc(S.meta.serviceAU||'–')}</summary>
+  <div class="nums" style="margin-top:10px">
+   <label class="l">Ware-AU<input class="f" data-m="wareAU" value="${esc(S.meta.wareAU)}" placeholder="z. B. AB-26…"></label>
+   <label class="l">Service-AU<input class="f" data-m="serviceAU" value="${esc(S.meta.serviceAU)}" placeholder="z. B. AB-26…"></label>
+   <label class="l">Datum<input class="f" data-m="datum" value="${esc(S.meta.datum)}"></label>
+   <label class="l">Prüfer<input class="f" data-m="pruefer" value="${esc(S.meta.pruefer)}"></label>
+  </div></details>
+ <div class="row" style="margin-bottom:12px">
+  <input class="f" id="q" type="search" placeholder="Anlage suchen (Name, Maschinennr.)" value="${esc(q)}" style="flex:1 1 240px">
+  <div class="chips">${['alle','offen','fertig'].map(f=>`<button class="chip ${filt===f?'on':''}" data-a="filt" data-v="${f}">${f[0].toUpperCase()+f.slice(1)}</button>`).join('')}</div>
+ </div>
+ <div class="grid">${list.map(a=>{const r=R(a.id),d=defects(r),cls=r.status;return `<button class="card an ${cls}" data-a="open" data-id="${esc(a.id)}">
+  <div class="row" style="justify-content:space-between;width:100%;flex-wrap:nowrap"><span class="nm">${esc(stamm(a,r,'name'))}</span><span class="st ${cls}">${cls==='fertig'?'Fertig':cls==='arbeit'?'In Arbeit':'Offen'}</span></div>
+  <span class="ty">${esc(stamm(a,r,'typ'))} · ${esc(stamm(a,r,'st'))} · ${esc(stamm(a,r,'kw'))}kW</span>
+  <span class="ty">${esc(stamm(a,r,'mnr'))}</span>
+  <span class="ty" style="margin-top:auto">${esc(stamm(a,r,'n'))} Filter${d?` · <b style="color:var(--bad)">${d} Mangel</b>`:''}${r.photos.length?` · ${r.photos.length} Foto${r.photos.length>1?'s':''}`:''}</span>
+ </button>`}).join('')}
+ <button class="card an" data-a="addanl" style="align-items:center;justify-content:center;border-style:dashed"><span style="font-size:30px;line-height:1">+</span><span class="nm" style="font-size:16px">Anlage hinzufügen</span></button></div>`;
+ bar.innerHTML='';}
+function optBtns(r,i){return `<div class="opts" role="group" aria-label="${esc(i.l)}">${i.o.map(o=>{const on=r.c[i.k]===o,cls=on?(i.b.includes(o)?'on b':o==='entfällt'?'on n':'on'):'';return `<button class="opt ${cls}" aria-pressed="${on}" data-a="set" data-k="${i.k}" data-v="${esc(o)}">${esc(o)}</button>`}).join('')}</div>`}
+function itemRow(r,i){const bad=i.b.includes(r.c[i.k]);let extra='';
+ if(bad)extra=`<div class="defect"><input class="f" data-nt="${i.k}" value="${esc(r.nt[i.k]||'')}" placeholder="Mangel kurz beschreiben">${photoBtn(i.k,'Foto')}${photoStrip(r,i.k)}</div>`;
+ if(i.k==='nach'&&r.c.nach==='Ja')extra=`<div style="flex-basis:100%"><label class="l">Differenzdruck Nachfilter (mbar)<input class="f" inputmode="decimal" data-w="nachdp" value="${esc(r.w.nachdp||'')}" style="max-width:200px"></label></div>`;
+ if(i.k==='orig'&&r.c.orig==='Nein')extra=`<div style="flex-basis:100%"><label class="l">Wenn „Nein“ – welche?<input class="f" data-t="welche" value="${esc(r.welche)}"></label></div>`;
+ return `<div class="item"><span class="il">${esc(i.l)}</span>${optBtns(r,i)}${extra}</div>`}
+const num=(r,k,l,hint)=>`<label class="l">${esc(l)}${hint?` <span class="hint">zuletzt ${esc(hint)}</span>`:''}<input class="f" inputmode="decimal" data-w="${k}" value="${esc(r.w[k]||'')}"></label>`;
+function renderReport(){const a=A(cur),r=R(cur),all=anlagen(),ix=all.findIndex(x=>x.id===cur);
+ document.getElementById('ht').innerHTML=`<b>${esc(stamm(a,r,'name'))}</b>${esc(stamm(a,r,'typ'))} · ${ix+1} von ${all.length}`;
+ const nav=[['s0','Anlage'],...SECS.map(s=>[s.id,s.t.replace(/^\d+\. /,'')]),['s8','Menüpunkte'],['s9','Bemerkungen'],['sf','Fotos']];
+ const navHtml=nav.map(([id,t])=>{const s=SECS.find(x=>x.id===id);let em='';if(s){const c=secCount(r,s);em=c.b?`<em class="bad">${c.b}</em>`:c.n===c.t?'<em class="ok">✓</em>':`<em>${c.n}/${c.t}</em>`}return `<button data-a="jump" data-v="${id}">${esc(t)}${em}</button>`}).join('');
+ const prevDone=all.map(x=>S.reports[x.id]).filter(x=>x&&x.status==='fertig'&&x.id!==cur).sort((x,y)=>y.updatedAt-x.updatedAt)[0];
+ app.innerHTML=`
+ <div class="row" style="justify-content:space-between"><button class="btn sm" data-a="go" data-v="list">← Alle Anlagen</button>
+ <div class="row">${prevDone?`<button class="btn sm" data-a="copyprev" data-id="${esc(prevDone.id)}">Wie „${esc(stamm(A(prevDone.id)||{},prevDone,'name'))}“ übernehmen</button>`:''}</div></div>
+ <nav class="secnav" aria-label="Abschnitte">${navHtml}</nav>
+ <section class="sec card" id="s0"><div class="sh"><h2>Anlage &amp; Arbeiten</h2></div>
+  ${a.hin?`<div class="note" style="margin-bottom:10px">${esc(a.hin)}</div>`:''}
+  <div class="nums">
+   <label class="l">Kundenbenennung<input class="f" data-s="name" value="${esc(stamm(a,r,'name'))}"></label>
+   <label class="l">Hersteller-Typ<input class="f" data-s="typ" value="${esc(stamm(a,r,'typ'))}"></label>
+   <label class="l" style="grid-column:span 2">Maschinennummer<input class="f" data-s="mnr" value="${esc(stamm(a,r,'mnr'))}"></label>
+   <label class="l">Art der Steuerung<input class="f" data-s="st" value="${esc(stamm(a,r,'st'))}"></label>
+   <label class="l">Leistung (kW)<input class="f" data-s="kw" inputmode="decimal" value="${esc(stamm(a,r,'kw'))}"></label>
+   <label class="l">Anzahl Ersatzfilter<input class="f" data-s="n" inputmode="numeric" value="${esc(stamm(a,r,'n'))}"></label>
+   <label class="l">Ersatzfilter-Lieferant<input class="f" data-s="lief" value="${esc((r.stamm.lief!=null?r.stamm.lief:'Nextfilter'))}"></label>
+  </div>
+  <div style="margin-top:14px" class="muted">Filtermedium</div>
+  <div class="chips" style="margin-top:6px">${MED.map(x=>`<button class="chip ${(r.stamm.med||'Filterpatrone')===x?'on':''}" data-a="med" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <div style="margin-top:14px" class="muted">Durchzuführende Arbeiten</div>
+  <div class="chips" style="margin-top:6px">${ARB.map(x=>`<button class="chip ${r.arb.includes(x)?'on':''}" data-a="arb" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <label class="l" style="margin-top:12px">Bemerkung / Sonstiges zum Auftrag<input class="f" data-t="sonst" value="${esc(r.sonst||'')}"></label>
+  ${(a.off&&a.off.length)||a.alt?`<div class="last" style="margin-top:14px"><b>Letztes Mal${KUNDE.letzte?' ('+esc(KUNDE.letzte)+')':''}:</b> ${a.alt?esc(a.alt)+' · ':''}${esc((a.off||[]).join(' · '))}</div>`:''}
+ </section>
+ ${SECS.map(s=>`<section class="sec card" id="${s.id}"><div class="sh"><h2>${esc(s.t)}</h2><div class="row"><button class="btn sm" data-a="allok" data-v="${s.id}">Alles i.O.</button>${s.items.some(i=>i.o.includes('entfällt'))?`<button class="btn sm" data-a="restna" data-v="${s.id}">Rest entfällt</button>`:''}</div></div>
+  ${s.items.map(i=>itemRow(r,i)).join('')}
+  ${s.id==='s2'?`<div class="nums" style="margin-top:12px">${num(r,'hz','Motorregelung (Hz)','')}${num(r,'vol','Volumenstrom (m³/h)','')}${num(r,'l1','Strom L1 (A)',a.l&&a.l[0])}${num(r,'l2','Strom L2 (A)',a.l&&a.l[1])}${num(r,'l3','Strom L3 (A)',a.l&&a.l[2])}</div>`:''}
+ </section>`).join('')}
+ <section class="sec card" id="s8"><div class="sh"><h2>8. Menüpunkte der Steuerung</h2>${LAST[a.id]?`<button class="btn sm" data-a="lastset">Einstellungen vom letzten Mal übernehmen</button>`:''}</div><p class="muted" style="margin:0 0 8px">Unter jedem Punkt steht der Wert vom letzten Mal (abgelesen → angepasst). „Übernehmen“ füllt nur die Einstellungen, nicht die Messwerte.</p>
+  <div class="scroll"><table class="ptab"><thead><tr><th>Menüpunkt</th><th>Abgelesen</th><th>Angepasst</th></tr></thead><tbody>${PARAMS.map(([k,l,o])=>{const L=LAST[a.id]||{},hint=L[k]?(L[k]+(L[k+'_n']?' → '+L[k+'_n']:'')):(L[k+'_n']?'angepasst '+L[k+'_n']:'');const cell=(key)=>o?`<select class="f" data-w="${key}" aria-label="${esc(l)}"><option value=""></option>${o.map(x=>`<option ${r.w[key]===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input class="f" data-w="${key}" value="${esc(r.w[key]||'')}" aria-label="${esc(l)}">`;return `<tr><td><b>${esc(l)}</b>${hint?`<br><span class="hint">zuletzt ${esc(hint)}</span>`:''}</td><td>${cell(k)}</td><td>${cell(k+'_n')}</td></tr>`}).join('')}</tbody></table></div>
+  <label class="l" style="margin-top:10px">Sonstige Änderungen an der Steuerung<textarea class="f" data-w="param">${esc(r.w.param||'')}</textarea></label>
+ </section>
+ <section class="sec card" id="s9"><div class="sh"><h2>Bemerkungen &amp; noch zu veranlassen</h2></div>
+  <div class="muted">Durchgeführte Änderungen / Bemerkungen</div>
+  <div class="chips" style="margin:6px 0 8px">${BEM.map(x=>`<button class="chip ${r.bem.includes(x)?'on':''}" data-a="bem" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <textarea class="f" data-t="bemT" placeholder="Weitere Bemerkungen">${esc(r.bemT)}</textarea>
+  <div class="item" style="margin-top:10px"><span class="il">Rohrleitung muss bauseits gereinigt werden</span>${optBtns(r,{k:'__rr',l:'Rohrleitung',o:YNE,b:[]})}${r.rr==='Ja'?'<div class="warn">Erhöhte Brandgefahr – wird im Bericht hervorgehoben.</div>':''}</div>
+  <div class="muted" style="margin-top:8px">Noch zu veranlassen</div>
+  <div class="chips" style="margin:6px 0 8px">${OFF.map(x=>`<button class="chip ${r.off.includes(x)?'on':''}" data-a="off" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <textarea class="f" data-t="offT" placeholder="Weitere offene Punkte">${esc(r.offT)}</textarea>
+ </section>
+ <section class="sec card" id="sf"><div class="sh"><h2>Fotos zur Anlage</h2>${photoBtn('_','Foto aufnehmen')}</div>${photoStrip(r,'_')||'<div class="muted">Noch keine allgemeinen Fotos. Fotos zu Mängeln hängen direkt am jeweiligen Punkt.</div>'}</section>`;
+ // Sonderfall Rohrleitung-Knöpfe
+ app.querySelectorAll('[data-k="__rr"]').forEach(b=>{const on=r.rr===b.dataset.v;b.className='opt '+(on?(b.dataset.v==='Ja'?'on b':b.dataset.v==='entfällt'?'on n':'on'):'');b.setAttribute('aria-pressed',on)});
+ const nx=all[ix+1];
+ bar.innerHTML=`<div class="bar"><button class="btn" data-a="nav" data-v="-1" ${ix>0?'':'disabled'}>← Vorherige</button>
+  <span class="muted" style="text-align:center">${(()=>{const n=ALLIT.filter(i=>r.c[i.k]).length;return n+' von '+ALLIT.length+' Punkten'})()}</span>
+  <button class="btn pri" data-a="finish">${r.status==='fertig'?(nx?'Weiter →':'Zur Übersicht'):'Anlage fertig'+(nx?' → nächste':'')}</button></div>`}
+function renderDone(){const all=anlagen(),m=S.meta;
+ document.getElementById('ht').innerHTML='<b>Abschluss</b>'+esc(KUNDE.name);
+ const rows=all.map(a=>{const r=R(a.id),offs=[...r.off,...(r.offT?[r.offT]:[])];return `<tr><td><b>${esc(stamm(a,r,'name'))}</b><br><span class="muted">${esc(stamm(a,r,'mnr'))}</span></td><td><span class="st ${r.status}">${r.status==='fertig'?'Fertig':r.status==='arbeit'?'In Arbeit':'Offen'}</span></td><td>${defects(r)||'–'}</td><td>${offs.length?esc(offs.join(' · ')):'–'}</td></tr>`}).join('');
+ const nOpen=all.filter(a=>R(a.id).status!=='fertig').length;
+ app.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><button class="btn sm" data-a="go" data-v="list">← Alle Anlagen</button></div>
+ <h1>Abschluss &amp; Unterschrift</h1><p class="muted" style="margin-top:0">${esc(KUNDE.name)} · ${esc(KUNDE.str)}, ${esc(KUNDE.ort)}</p>
+ ${nOpen?`<div class="note" style="margin-bottom:12px">${nOpen} Anlage${nOpen>1?'n sind':' ist'} noch nicht als fertig markiert. Nicht gewartete Anlagen bekommen keinen Bericht.</div>`:''}
+ <div class="card scroll"><table><thead><tr><th>Anlage</th><th>Status</th><th>Mängel</th><th>Noch zu veranlassen</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <div class="grid" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  <div class="card"><h2 style="margin-bottom:8px">Unterschrift Kunde</h2><canvas class="pad" id="padK" aria-label="Unterschriftsfeld Kunde"></canvas>
+   <div class="row" style="margin-top:8px"><input class="f" data-m="kundeName" value="${esc(m.kundeName)}" placeholder="Name in Druckbuchstaben" style="flex:1"><button class="btn sm" data-a="clrpad" data-v="K">Löschen</button></div></div>
+  <div class="card"><h2 style="margin-bottom:8px">Unterschrift Prüfer</h2><canvas class="pad" id="padP" aria-label="Unterschriftsfeld Prüfer"></canvas>
+   <div class="row" style="margin-top:8px"><input class="f" data-m="pruefer" value="${esc(m.pruefer)}" style="flex:1"><button class="btn sm" data-a="clrpad" data-v="P">Löschen</button></div></div>
+ </div>
+ <div class="nums card" style="margin-top:14px"><label class="l">Ort<input class="f" data-m="ort" value="${esc(m.ort)}"></label><label class="l">Datum<input class="f" data-m="datum" value="${esc(m.datum)}"></label><label class="l">Nächste Prüfung<input class="f" data-m="naechste" value="${esc(m.naechste)}"></label></div>
+ <div class="card" style="margin-top:14px">${m.closed?`<b>Wartung abgeschlossen.</b> <span class="muted">Sobald oben „Alles übertragen“ steht, sind alle Daten bei Nextfilter angekommen.</span>`:`<button class="btn pri" data-a="close" style="width:100%">Wartung abschließen</button>`}
+  <div class="row" style="margin-top:12px"><button class="btn dark sm" data-a="sendnow">Jetzt übertragen</button><span class="muted">überträgt alles, sobald Internet da ist (passiert auch automatisch)</span></div>
+  <div class="row" style="margin-top:12px"><button class="btn sm" data-a="backup">Notfall-Kopie der Daten (ohne Fotos)</button><span class="muted">kopiert alles in die Zwischenablage, z. B. für eine Mail an dich selbst</span></div>
+  <div class="row" style="margin-top:12px"><button class="btn sm" data-a="reset" style="border-color:var(--bad);color:var(--bad)">Alle Eingaben löschen (nach dem Testen)</button></div></div>`;
+ bar.innerHTML='';setupPad('padK','sigK');setupPad('padP','sigP')}
+function setupPad(id,key){const c=document.getElementById(id);if(!c)return;const dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.lineWidth=2.4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#111';
+ if(S.meta[key]){const img=new Image();img.onload=()=>x.drawImage(img,0,0,w,h);img.src=S.meta[key]}
+ let drawing=false,last=null;const pos=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ c.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);try{c.setPointerCapture(e.pointerId)}catch(_){}});
+ c.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p});
+ const end=()=>{if(!drawing)return;drawing=false;const o=document.createElement('canvas');o.width=w*2;o.height=h*2;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);ox.drawImage(c,0,0,o.width,o.height);S.meta[key]=o.toDataURL('image/png');S.meta[key+'Asset']=null;touchMeta()};
+ c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+ if(!window.PointerEvent){const tp=e=>{const t=e.touches[0]||e.changedTouches[0];return{clientX:t.clientX,clientY:t.clientY}};
+  c.addEventListener('touchstart',e=>{e.preventDefault();drawing=true;last=pos(tp(e))},{passive:false});
+  c.addEventListener('touchmove',e=>{e.preventDefault();if(!drawing)return;const p=pos(tp(e));x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p},{passive:false});
+  c.addEventListener('touchend',end)}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function modal(html,onOk){const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card">${html}<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-x="no">Abbrechen</button><button class="btn pri" data-x="ok">OK</button></div></div>`;document.body.appendChild(d);
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x==='ok'&&onOk(d)===false)return;d.remove()});const f=d.querySelector('input');if(f)f.focus()}
+// ---------- Aktionen ----------
+const act={
+ go:d=>{view=d.v;window.scrollTo(0,0);render()},
+ filt:d=>{filt=d.v;render()},
+ open:d=>{cur=d.id;view='report';window.scrollTo(0,0);render()},
+ jump:d=>{const el=document.getElementById(d.v);if(el)el.scrollIntoView({behavior:'smooth'})},
+ set:d=>{const r=R(cur);if(d.k==='__rr')r.rr=r.rr===d.v?'':d.v;else r.c[d.k]=r.c[d.k]===d.v?undefined:d.v;touch(r);keep(render)},
+ allok:d=>{const r=R(cur),s=SECS.find(x=>x.id===d.v);s.items.forEach(i=>{if(!r.c[i.k])r.c[i.k]=i.g});touch(r);keep(render)},
+ restna:d=>{const r=R(cur),s=SECS.find(x=>x.id===d.v);s.items.forEach(i=>{if(!r.c[i.k]&&i.o.includes('entfällt'))r.c[i.k]='entfällt'});touch(r);keep(render)},
+ lastset:()=>{const r=R(cur),L=LAST[cur]||{};SETK.forEach(k=>{const v=L[k+'_n']||L[k];if(v&&!r.w[k])r.w[k]=v});touch(r);keep(render);toast('Übernommen – bitte am Display prüfen')},
+ med:d=>{const r=R(cur);r.stamm.med=d.v;touch(r);keep(render)},
+ arb:d=>{const r=R(cur);r.arb=r.arb.includes(d.v)?r.arb.filter(x=>x!==d.v):[...r.arb,d.v];touch(r);keep(render)},
+ bem:d=>{const r=R(cur);r.bem=r.bem.includes(d.v)?r.bem.filter(x=>x!==d.v):[...r.bem,d.v];touch(r);keep(render)},
+ off:d=>{const r=R(cur);r.off=r.off.includes(d.v)?r.off.filter(x=>x!==d.v):[...r.off,d.v];touch(r);keep(render)},
+ copyprev:d=>{const src=S.reports[d.id],r=R(cur);r.c=Object.assign({},src.c);ALLIT.forEach(i=>{if(i.b.includes(r.c[i.k]))r.c[i.k]=undefined});r.arb=[...src.arb];r.bem=[...src.bem];r.off=[...src.off];r.rr=src.rr;touch(r);render();toast('Übernommen – Mängel bitte neu prüfen')},
+ nav:d=>{const all=anlagen(),ix=all.findIndex(x=>x.id===cur),n=all[ix+Number(d.v)];if(n){cur=n.id;window.scrollTo(0,0);render()}},
+ finish:()=>{const r=R(cur),all=anlagen(),ix=all.findIndex(x=>x.id===cur);if(r.status!=='fertig'){r.status='fertig';touch(r);toast('Gespeichert ✓')}
+  const nx=all.slice(ix+1).find(x=>R(x.id).status!=='fertig')||all[ix+1];if(nx){cur=nx.id;window.scrollTo(0,0);render()}else act.go({v:'list'})},
+ delphoto:d=>{const r=R(cur);if(!r)return;r.photos=r.photos.filter(p=>p.id!==d.id);idel('photos',d.id);touch(r);keep(render)},
+ addanl:()=>modal(`<h2>Anlage hinzufügen</h2><div class="nums" style="margin-top:10px"><label class="l">Kundenbenennung<input class="f" id="nn"></label><label class="l">Hersteller-Typ<input class="f" id="nt" value="FilterCube 2H + FVS"></label><label class="l">Maschinennummer<input class="f" id="nm"></label></div>`,d=>{const name=d.querySelector('#nn').value.trim();if(!name)return false;const a={id:'x'+Date.now().toString(36),name,typ:d.querySelector('#nt').value.trim(),mnr:d.querySelector('#nm').value.trim(),st:CU3,kw:'4,0',n:2,l:[],dp:'',ud:'',h:'',off:[]};S.extra.push(a);touchMeta();cur=a.id;view='report';render()}),
+ clrpad:d=>{S.meta['sig'+d.v]=null;S.meta['sig'+d.v+'Asset']=null;touchMeta();render()},
+ close:()=>{if(!S.meta.sigK)return toast('Bitte zuerst den Kunden unterschreiben lassen');S.meta.closed=true;touchMeta();render();syncAll()},
+ reset:()=>modal('<h2>Alle Eingaben löschen?</h2><p class="muted">Löscht alle Berichte, Fotos und Unterschriften auf diesem Gerät. Bereits übertragene Dateien im Google Drive bleiben. Die 22 Anlagen bleiben. Nur zum Zurücksetzen nach dem Testen.</p>',()=>{const ids=Object.keys(S.reports);ids.forEach(id=>{(S.reports[id].photos||[]).forEach(p=>idel('photos',p.id));});S.reports={};S.meta=Object.assign(S.meta,{wareAU:'',serviceAU:'',kundeName:'',sigK:null,sigP:null,sigKAsset:null,sigPAsset:null,closed:false,datumManual:false,datum:today()});touchMeta();view='list';render();toast('Zurückgesetzt')}),
+ sendnow:async()=>{if(!navigator.onLine)return toast('Kein Internet – wird später automatisch übertragen');await syncAll();toast(pending()?'Noch nicht alles übertragen – versucht es erneut':'Alles übertragen ✓')},
+ backup:async()=>{const data=JSON.stringify({kunde:KUNDE,meta:Object.assign({},S.meta,{sigK:undefined,sigP:undefined}),anlagen:anlagen(),reports:S.reports});try{await navigator.clipboard.writeText(data);toast('Kopiert')}catch(e){toast('Kopieren nicht möglich')}}
+};
+function keep(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=act[b.dataset.a];if(f){e.preventDefault();f(b.dataset)}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='q'){q=t.value;const p=t.selectionStart;renderList();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p);return}
+ if(t.dataset.m!==undefined){S.meta[t.dataset.m]=t.value;if(t.dataset.m==='datum')S.meta.datumManual=true;touchMeta();return}
+ if(!cur)return;const r=R(cur);
+ if(t.dataset.w!==undefined)r.w[t.dataset.w]=t.value;else if(t.dataset.nt!==undefined)r.nt[t.dataset.nt]=t.value;else if(t.dataset.t!==undefined)r[t.dataset.t]=t.value;else if(t.dataset.s!==undefined)r.stamm[t.dataset.s]=t.value;else return;
+ touch(r)});
+document.addEventListener('change',async e=>{const t=e.target;if(t.dataset.photo===undefined||!t.files||!t.files.length)return;const r=R(cur);
+ for(const f of t.files){const blob=await shrink(f),id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await iput('photos',id,blob);r.photos.push({id,key:t.dataset.photo,assetId:null})}
+ touch(r);keep(render);toast('Foto gespeichert')});
+// ---------- Verbindung & Start ----------
+function applyConfig(cfg){KUNDE=cfg.kunde||{};if(!S.meta.ort&&KUNDE.ortKurz)S.meta.ort=KUNDE.ortKurz;ANL=cfg.anlagen||[];LAST=cfg.last||{};document.title='Prüfbericht '+(KUNDE.kurz||KUNDE.name||'')}
+function renderSetup(msg,sid,code){view='setup';document.getElementById('ht').innerHTML='<b>Nextfilter Prüfbericht</b>Einrichtung';bar.innerHTML='';
+ app.innerHTML=`<div class="card" style="max-width:520px;margin:30px auto"><h1>Willkommen</h1><p class="muted">Bitte den Link von Nextfilter verwenden oder Server-ID und Zugangscode eingeben. Dafür braucht das Gerät einmal Internet.</p>
+ ${msg?`<div class="note" style="margin-bottom:10px">${esc(msg)}</div>`:''}
+ <label class="l">Server-ID<input class="f" id="sid" value="${esc(sid||'')}" autocapitalize="off" autocorrect="off"></label>
+ <label class="l" style="margin-top:10px">Zugangscode<input class="f" id="code" value="${esc(code||'')}" autocapitalize="off" autocorrect="off"></label>
+ <button class="btn pri" data-a="connect" style="width:100%;margin-top:14px">Verbinden</button></div>`}
+async function connect(sid,code){const url='https://script.google.com/macros/s/'+encodeURIComponent(sid)+'/exec';
+ try{const r=await to(fetch(url+'?action=config&code='+encodeURIComponent(code)),30000);const j=await r.json();
+  if(!j.ok)return renderSetup(j.error==='code'?'Zugangscode falsch.':'Verbindung fehlgeschlagen.',sid,code);
+  API=url;CODE=code;applyConfig(j.data);await iput('kv','conn',{api:url,code,sid});await iput('kv','config',j.data);
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  view='list';render();toast('Verbunden ✓')}
+ catch(e){renderSetup(navigator.onLine?'Server nicht erreichbar. Server-ID prüfen.':'Kein Internet. Für die Einrichtung wird einmal Internet gebraucht.',sid,code)}}
+act.connect=()=>{const sid=document.getElementById('sid').value.trim(),code=document.getElementById('code').value.trim();if(!sid||!code)return toast('Bitte beides eingeben');app.innerHTML='<p class="muted">Verbinde …</p>';connect(sid,code)};
+(async()=>{const st=await iget('kv','state');if(st&&st.meta){S=Object.assign(S,st);S.meta=Object.assign({},S.meta,st.meta)}if(!S.meta.datumManual)S.meta.datum=today();
+ const qs={};location.search.slice(1).split('&').forEach(kv=>{const i=kv.indexOf('=');if(i>0)qs[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))});
+ const conn=await iget('kv','conn'),cfg=await iget('kv','config');
+ if(qs.s&&qs.c&&(!conn||conn.sid!==qs.s||conn.code!==qs.c)){app.innerHTML='<p class="muted">Verbinde …</p>';return connect(qs.s,qs.c)}
+ if(conn&&cfg){API=conn.api;CODE=conn.code;applyConfig(cfg);render();syncAll();
+  if(navigator.onLine)fetch(API+'?action=config&code='+encodeURIComponent(CODE)).then(r=>r.json()).then(j=>{if(j.ok){iput('kv','config',j.data);applyConfig(j.data);if(view==='list')render()}}).catch(()=>{});return}
+ renderSetup('',qs.s,qs.c)})();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+}
+</script>
+</body>
+</html>
