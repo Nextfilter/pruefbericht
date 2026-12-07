@@ -88,19 +88,19 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 <div id="bar"></div>
 <script>
 window.__step='html';
-function __show(t){var el=document.getElementById('app');if(el)el.innerHTML='<div class="card" style="margin:20px 0"><b>Technische Info für Nextfilter:</b><br>'+String(t).replace(/</g,'&lt;')+'<br><span class="muted">Version 4 · '+navigator.userAgent.replace(/</g,'&lt;')+'</span></div>'}
+function __show(t){var el=document.getElementById('app');if(el)el.innerHTML='<div class="card" style="margin:20px 0"><b>Technische Info für Nextfilter:</b><br>'+String(t).replace(/</g,'&lt;')+'<br><span class="muted">Version 5 · '+navigator.userAgent.replace(/</g,'&lt;')+'</span></div>'}
 window.onerror=function(m,src,l,c){__show('Fehler: '+m+' (Zeile '+l+':'+c+')')};
 window.addEventListener('unhandledrejection',function(e){__show('Fehler (async): '+(e.reason&&(e.reason.message||e.reason.code)||e.reason)+' bei '+window.__step)});
 setTimeout(function(){var el=document.getElementById('app');if(el&&el.textContent.indexOf('Wird geladen')>=0)__show('Start hängt bei Schritt: '+window.__step)},12000);
 </script>
 <script>
-{
-let KUNDE={},ANL=[],LAST={};
-const CU3='Control Unit 3',S7='Siemens S7',H2F='FilterCube 2H + FVS',H4F='FilterCube 4H + FVS';
-const RR='Rohrleitungen bauseits reinigen – erhöhte Brandgefahr',FVSV='FVS stark verschmutzt – muss gereinigt werden',FVSW='FVS Wasserstand sehr niedrig – muss befüllt werden',FASS='Fassentleerung (Gehäuse) muss gereinigt werden';
-const YN=['Ja','Nein'],ION=['i.O.','n.O.','entfällt'],IO2=['i.O.','n.O.'],YNE=['Ja','Nein','entfällt'];
-const it=(k,l,o,g,b,x)=>Object.assign({k,l,o,g,b},x||{});
-const SECS=[
+(function(){
+var KUNDE={},ANL=[],LAST={};
+var CU3='Control Unit 3',S7='Siemens S7',H2F='FilterCube 2H + FVS',H4F='FilterCube 4H + FVS';
+var RR='Rohrleitungen bauseits reinigen – erhöhte Brandgefahr',FVSV='FVS stark verschmutzt – muss gereinigt werden',FVSW='FVS Wasserstand sehr niedrig – muss befüllt werden',FASS='Fassentleerung (Gehäuse) muss gereinigt werden';
+var YN=['Ja','Nein'],ION=['i.O.','n.O.','entfällt'],IO2=['i.O.','n.O.'],YNE=['Ja','Nein','entfällt'];
+var it=(k,l,o,g,b,x)=>Object.assign({k,l,o,g,b},x||{});
+var SECS=[
  {id:'s1',t:'1. Filtergehäuse',items:[it('zug','Zugänglichkeit',YN,'Ja',['Nein']),it('undicht','Undichtigkeiten',YN,'Nein',['Ja']),it('oeffn','Wartungsöffnungen',ION,'i.O.',['n.O.']),it('tuer','Türen / Dichtungen',ION,'i.O.',['n.O.']),it('ranschl','Rohrleitungsanschlüsse',ION,'i.O.',['n.O.'])]},
  {id:'s2',t:'2. Steuerung',items:[it('ventile','Abreinigungsventile',ION,'i.O.',['n.O.']),it('mess1','Messschläuche unbeschädigt',YN,'Ja',['Nein']),it('mess2','Messschläuche korrekt verlegt',YN,'Ja',['Nein']),it('motor','Motorregelung vorhanden',YN,'Ja',[])]},
  {id:'s3',t:'3. Gebläse',items:[it('gmech','Mechanische Beschädigung',YN,'Nein',['Ja']),it('gfkt','Funktionsfähig',YN,'Ja',['Nein']),it('gel','Elektrischer Anschluss',IO2,'i.O.',['n.O.']),it('gdicht','Undichtigkeiten',YN,'Nein',['Ja']),it('gdreh','Drehrichtung',IO2,'i.O.',['n.O.'])]},
@@ -109,48 +109,48 @@ const SECS=[
  {id:'s6',t:'6. Zubehör',items:[it('voll','Vollständigkeit',YNE,'Ja',['Nein']),it('fktz','Funktionsfähigkeit',YNE,'Ja',['Nein'])]},
  {id:'s7',t:'7. Brandschutz',items:[['ffalle','Funkenfalle'],['flab','Funkenlabyrinth'],['fvor','Funkenvorabscheider'],['psens','Partikelsensor'],['tsens','Thermosensor'],['vab','Ventilatorabschaltung'],['osig','Optische Signale'],['asig','Akustische Signale'],['dlv','Druckluftventil'],['spreng','Sprengschlauch']].map(([k,l])=>it(k,l,ION,'i.O.',['n.O.']))}
 ];
-const ALLIT=SECS.reduce((a,s)=>a.concat(s.items),[]);
-const SETK=['aart','abeg','aend','aalarm','aalle','ain','vauf','vpause','vanz','nrein','skalle','prog','sn','dosv','dosm','dosd','psens','vmod','vvor'];
-const PARAMS=[['dp','Delta P (mbar)'],['ud','Unterdruck (mbar)'],['h','Betriebsstunden (h)'],['zyk','Abreinigungszyklen'],['aart','Abreinigungsart',['Automatik','Manuell','Aus']],['abeg','Abreinigungsbeginn (mbar)'],['aend','Abreinigungsende (mbar)'],['aalarm','Abreinigungsalarm (mbar)'],['aalle','Abreinigung alle'],['ain','Abreinigung in'],['vauf','Abreinigung Ventilöffnung (s)'],['vpause','Abreinigung Ventilpause (s)'],['vanz','Abreinigung Ventilanzahl'],['nrein','Nachreinigungsanzahl'],['skalle','Sichtkontrolle alle (h)'],['skin','Sichtkontrolle in (h)'],['prog','Steuerung Programmversion'],['sn','Steuerung Seriennummer'],['dosv','Dosierventil (s)'],['dosm','Dosiereinheit Modus',['Start & Abr.','Start','Aus']],['dosd','Dosierverzögerung'],['psens','Partikelsensor'],['vmod','Volumenstrommodus'],['vvor','Volumenstromvorgabe (mbar)'],['strom','Strom (A)'],['drehz','Drehzahl (Hz)']];
-const MED=['Filterpatrone','Einwegfilter','Sonstige'];
-const BEM=['Filterwechsel durchgeführt','Anlage auf Funktion geprüft','Sichtkontrolle zurückgesetzt','Reinraum (Pneumatikgehäuse) gereinigt'];
-const OFF=[RR,FVSV,FVSW,FASS,'Ein-/Ausschalter FVS defekt – tauschen'];
-const ARB=['Filterwechsel','Wartung','Service / Reparatur'];
-const app=document.getElementById('app'),bar=document.getElementById('bar'),syncEl=document.getElementById('sync');
-const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
-let S={meta:{wareAU:'',serviceAU:'',pruefer:'Thorsten Fischedick',kundeName:'',ort:'',datum:today(),naechste:'12/2027',sigK:null,sigP:null,closed:false,updatedAt:0,dirty:false},reports:{},extra:[]};
-let view='list',cur=null,filt='alle',q='',idbOk=true,syncing=false,lastSync=0,syncErr='',urls={},API='',CODE='';
+var ALLIT=SECS.reduce((a,s)=>a.concat(s.items),[]);
+var SETK=['aart','abeg','aend','aalarm','aalle','ain','vauf','vpause','vanz','nrein','skalle','prog','sn','dosv','dosm','dosd','psens','vmod','vvor'];
+var PARAMS=[['dp','Delta P (mbar)'],['ud','Unterdruck (mbar)'],['h','Betriebsstunden (h)'],['zyk','Abreinigungszyklen'],['aart','Abreinigungsart',['Automatik','Manuell','Aus']],['abeg','Abreinigungsbeginn (mbar)'],['aend','Abreinigungsende (mbar)'],['aalarm','Abreinigungsalarm (mbar)'],['aalle','Abreinigung alle'],['ain','Abreinigung in'],['vauf','Abreinigung Ventilöffnung (s)'],['vpause','Abreinigung Ventilpause (s)'],['vanz','Abreinigung Ventilanzahl'],['nrein','Nachreinigungsanzahl'],['skalle','Sichtkontrolle alle (h)'],['skin','Sichtkontrolle in (h)'],['prog','Steuerung Programmversion'],['sn','Steuerung Seriennummer'],['dosv','Dosierventil (s)'],['dosm','Dosiereinheit Modus',['Start & Abr.','Start','Aus']],['dosd','Dosierverzögerung'],['psens','Partikelsensor'],['vmod','Volumenstrommodus'],['vvor','Volumenstromvorgabe (mbar)'],['strom','Strom (A)'],['drehz','Drehzahl (Hz)']];
+var MED=['Filterpatrone','Einwegfilter','Sonstige'];
+var BEM=['Filterwechsel durchgeführt','Anlage auf Funktion geprüft','Sichtkontrolle zurückgesetzt','Reinraum (Pneumatikgehäuse) gereinigt'];
+var OFF=[RR,FVSV,FVSW,FASS,'Ein-/Ausschalter FVS defekt – tauschen'];
+var ARB=['Filterwechsel','Wartung','Service / Reparatur'];
+var app=document.getElementById('app'),bar=document.getElementById('bar'),syncEl=document.getElementById('sync');
+var esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+var today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+var S={meta:{wareAU:'',serviceAU:'',pruefer:'Thorsten Fischedick',kundeName:'',ort:'',datum:today(),naechste:'12/2027',sigK:null,sigP:null,closed:false,updatedAt:0,dirty:false},reports:{},extra:[]};
+var view='list',cur=null,filt='alle',q='',idbOk=true,syncing=false,lastSync=0,syncErr='',urls={},API='',CODE='';
 // ---------- Speicher auf dem iPad (IndexedDB) ----------
 // iOS 14/15: indexedDB.open hängt manchmal – erst "aufwecken", dann mit Zeitlimit öffnen, sonst Ersatzspeicher
 function idbWake(){const ua=navigator.userAgent;if(!window.indexedDB||!indexedDB.databases||!/Safari/.test(ua)||/Chrome|Chromium|Android/.test(ua))return Promise.resolve();let t;return new Promise(res=>{const go=()=>{indexedDB.databases().then(res,res)};t=setInterval(go,100);go()}).then(()=>clearInterval(t))}
-let idbP=(async()=>{try{if(!window.indexedDB)throw 0;await Promise.race([idbWake(),new Promise(r=>setTimeout(r,1500))]);
+var idbP=(async()=>{try{if(!window.indexedDB)throw 0;await Promise.race([idbWake(),new Promise(r=>setTimeout(r,1500))]);
  return await new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(tm);if(!v)idbOk=false;res(v)};const tm=setTimeout(()=>fin(null),5000);
   const r=indexedDB.open('nf-pruefbericht',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('photos')};r.onsuccess=()=>fin(r.result);r.onerror=()=>fin(null);r.onblocked=()=>fin(null)})}
  catch(e){idbOk=false;return null}})();
-const mem={kv:new Map(),photos:new Map()};
-const lsKey=(st,k)=>'pb_'+st+'_'+k;
-const blob2url=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=rej;f.readAsDataURL(b)});
-const url2blob=u=>{const pr=u.split(','),bin=atob(pr[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(pr[0].match(/:(.*?);/)||[])[1]||'image/jpeg'})};
+var mem={kv:new Map(),photos:new Map()};
+var lsKey=(st,k)=>'pb_'+st+'_'+k;
+var blob2url=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=rej;f.readAsDataURL(b)});
+var url2blob=u=>{const pr=u.split(','),bin=atob(pr[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(pr[0].match(/:(.*?);/)||[])[1]||'image/jpeg'})};
 async function lsGet(st,k){if(mem[st].has(k))return mem[st].get(k);try{const v=localStorage.getItem(lsKey(st,k));if(v==null)return undefined;return st==='photos'?url2blob(v):JSON.parse(v)}catch(e){return undefined}}
 async function lsPut(st,k,v){mem[st].set(k,v);try{localStorage.setItem(lsKey(st,k),st==='photos'?await blob2url(v):JSON.stringify(v))}catch(e){}}
 async function iget(store,key){const d=await idbP;if(!d)return lsGet(store,key);return new Promise(r=>{try{const q=d.transaction(store).objectStore(store).get(key);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)}catch(e){r(lsGet(store,key))}})}
 async function iput(store,key,val){const d=await idbP;if(!d)return lsPut(store,key,val);return new Promise(r=>{try{const t=d.transaction(store,'readwrite');t.objectStore(store).put(val,key);t.oncomplete=()=>r();t.onerror=()=>{r(lsPut(store,key,val))}}catch(e){r(lsPut(store,key,val))}})}
 async function idel(store,key){const d=await idbP;mem[store].delete(key);try{localStorage.removeItem(lsKey(store,key))}catch(e){}if(d){try{d.transaction(store,'readwrite').objectStore(store).delete(key)}catch(e){}}}
-let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>iput('kv','state',JSON.parse(JSON.stringify(S))),300);paintSync();clearTimeout(syncT);syncT=setTimeout(syncAll,4000)}
-const anlagen=()=>ANL.concat(S.extra);
-const A=id=>anlagen().find(a=>a.id===id);
+var saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>iput('kv','state',JSON.parse(JSON.stringify(S))),300);paintSync();clearTimeout(syncT);syncT=setTimeout(syncAll,4000)}
+var anlagen=()=>ANL.concat(S.extra);
+var A=id=>anlagen().find(a=>a.id===id);
 function R(id){if(!S.reports[id])S.reports[id]={id,status:'offen',arb:['Wartung'],c:{},nt:{},w:{},bem:[],bemT:'',off:[],offT:'',rr:'',welche:'Jetzt Nextfilter',stamm:{},photos:[],updatedAt:0,dirty:false};return S.reports[id]}
 function touch(r){r.updatedAt=Date.now();r.dirty=true;if(r.status==='offen')r.status='arbeit';save()}
 function touchMeta(){S.meta.updatedAt=Date.now();S.meta.dirty=true;save()}
-const stamm=(a,r,k)=>{const v=r.stamm[k]!==undefined?r.stamm[k]:a[k];return v==null?'':v};
-const defects=r=>ALLIT.filter(i=>i.b.includes(r.c[i.k])).length;
+var stamm=(a,r,k)=>{const v=r.stamm[k]!==undefined?r.stamm[k]:a[k];return v==null?'':v};
+var defects=r=>ALLIT.filter(i=>i.b.includes(r.c[i.k])).length;
 function secCount(r,s){const n=s.items.filter(i=>r.c[i.k]).length,b=s.items.filter(i=>i.b.includes(r.c[i.k])).length;return{n,t:s.items.length,b}}
 // ---------- Synchronisierung ----------
-let syncT;
-const to=(p,ms=25000)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms))]);
-const d2b=u=>{const bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:'image/png'})};
-const pending=()=>Object.values(S.reports).filter(r=>r.dirty).length+(S.meta.dirty?1:0);
+var syncT;
+var to=(p,ms=25000)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms))]);
+var d2b=u=>{const bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:'image/png'})};
+var pending=()=>Object.values(S.reports).filter(r=>r.dirty).length+(S.meta.dirty?1:0);
 function paintSync(){const p=pending(),on=navigator.onLine;let cls='',txt='';
  if(syncErr){cls='off';txt=syncErr}else if(!idbOk&&pending())txt='Ersatzspeicher aktiv – bald übertragen';
  else if(!on){cls='off';txt=p?`Offline · ${p} auf dem Gerät gespeichert`:'Offline · alles gespeichert'}
@@ -158,7 +158,7 @@ function paintSync(){const p=pending(),on=navigator.onLine;let cls='',txt='';
  else{cls='ok';txt=lastSync?'Übertragen '+new Date(lastSync).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'Alles übertragen'}
  syncEl.className='pill '+cls;syncEl.lastElementChild.textContent=txt}
 async function api(body){const r=await to(fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({code:CODE},body))}),60000);const j=await r.json();if(!j.ok)throw j;return j}
-const b2d=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(b)});
+var b2d=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(b)});
 async function upPhoto(r,p){if(p.up)return;const blob=await iget('photos',p.id);if(!blob){p.up=true;return}await api({type:'photo',id:p.id,rid:r.id,key:p.key,data:await b2d(blob)});p.up=true}
 async function syncAll(){if(syncing||!navigator.onLine||!API){paintSync();return}syncing=true;paintSync();
  try{for(const r of Object.values(S.reports)){if(!r.dirty)continue;const stamp=r.updatedAt;
@@ -179,7 +179,7 @@ async function shrink(file){const url=URL.createObjectURL(file);try{const img=aw
 async function photoUrl(p){if(urls[p.id])return urls[p.id];const b=await iget('photos',p.id);if(b){urls[p.id]=URL.createObjectURL(b);return urls[p.id]}if(p.assetId)return '/_blob/'+p.assetId;return ''}
 function paintPhotos(){document.querySelectorAll('img[data-pid]').forEach(async img=>{const r=S.reports[img.dataset.rid];const p=r&&r.photos.find(x=>x.id===img.dataset.pid);if(p)img.src=await photoUrl(p)})}
 function photoStrip(r,key){const ps=r.photos.filter(p=>p.key===key);return ps.length?`<div class="ph">${ps.map(p=>`<figure><img data-rid="${esc(r.id)}" data-pid="${esc(p.id)}" alt="Foto"><button data-a="delphoto" data-id="${esc(p.id)}" aria-label="Foto löschen">×</button></figure>`).join('')}</div>`:''}
-const photoBtn=(key,label)=>`<span class="btn sm photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${label}<input type="file" accept="image/*" data-photo="${esc(key)}" aria-label="${esc(label)}"></span>`;
+var photoBtn=(key,label)=>`<span class="btn sm photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${label}<input type="file" accept="image/*" data-photo="${esc(key)}" aria-label="${esc(label)}"></span>`;
 // ---------- Ansichten ----------
 function render(){if(view==='setup')return;if(view==='report'&&cur&&A(cur))renderReport();else if(view==='done')renderDone();else{view='list';renderList()}paintPhotos();paintSync()}
 function renderList(){const all=anlagen(),done=all.filter(a=>R(a.id).status==='fertig').length;
@@ -210,14 +210,14 @@ function renderList(){const all=anlagen(),done=all.filter(a=>R(a.id).status==='f
   <span class="ty" style="margin-top:auto">${esc(stamm(a,r,'n'))} Filter${d?` · <b style="color:var(--bad)">${d} Mangel</b>`:''}${r.photos.length?` · ${r.photos.length} Foto${r.photos.length>1?'s':''}`:''}</span>
  </button>`}).join('')}
  <button class="card an" data-a="addanl" style="align-items:center;justify-content:center;border-style:dashed"><span style="font-size:30px;line-height:1">+</span><span class="nm" style="font-size:16px">Anlage hinzufügen</span></button></div>`;
- bar.innerHTML='';app.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center;margin-top:24px">Version 4</p>')}
+ bar.innerHTML='';app.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center;margin-top:24px">Version 5</p>')}
 function optBtns(r,i){return `<div class="opts" role="group" aria-label="${esc(i.l)}">${i.o.map(o=>{const on=r.c[i.k]===o,cls=on?(i.b.includes(o)?'on b':o==='entfällt'?'on n':'on'):'';return `<button class="opt ${cls}" aria-pressed="${on}" data-a="set" data-k="${i.k}" data-v="${esc(o)}">${esc(o)}</button>`}).join('')}</div>`}
 function itemRow(r,i){const bad=i.b.includes(r.c[i.k]);let extra='';
  if(bad)extra=`<div class="defect"><input class="f" data-nt="${i.k}" value="${esc(r.nt[i.k]||'')}" placeholder="Mangel kurz beschreiben">${photoBtn(i.k,'Foto')}${photoStrip(r,i.k)}</div>`;
  if(i.k==='nach'&&r.c.nach==='Ja')extra=`<div style="flex-basis:100%"><label class="l">Differenzdruck Nachfilter (mbar)<input class="f" inputmode="decimal" data-w="nachdp" value="${esc(r.w.nachdp||'')}" style="max-width:200px"></label></div>`;
  if(i.k==='orig'&&r.c.orig==='Nein')extra=`<div style="flex-basis:100%"><label class="l">Wenn „Nein“ – welche?<input class="f" data-t="welche" value="${esc(r.welche)}"></label></div>`;
  return `<div class="item"><span class="il">${esc(i.l)}</span>${optBtns(r,i)}${extra}</div>`}
-const num=(r,k,l,hint)=>`<label class="l">${esc(l)}${hint?` <span class="hint">zuletzt ${esc(hint)}</span>`:''}<input class="f" inputmode="decimal" data-w="${k}" value="${esc(r.w[k]||'')}"></label>`;
+var num=(r,k,l,hint)=>`<label class="l">${esc(l)}${hint?` <span class="hint">zuletzt ${esc(hint)}</span>`:''}<input class="f" inputmode="decimal" data-w="${k}" value="${esc(r.w[k]||'')}"></label>`;
 function renderReport(){const a=A(cur),r=R(cur),all=anlagen(),ix=all.findIndex(x=>x.id===cur);
  document.getElementById('ht').innerHTML=`<b>${esc(stamm(a,r,'name'))}</b>${esc(stamm(a,r,'typ'))} · ${ix+1} von ${all.length}`;
  const nav=[['s0','Anlage'],...SECS.map(s=>[s.id,s.t.replace(/^\d+\. /,'')]),['s8','Menüpunkte'],['s9','Bemerkungen'],['sf','Fotos']];
@@ -306,7 +306,7 @@ function toast(t){const d=document.createElement('div');d.className='toast';d.te
 function modal(html,onOk){const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card">${html}<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-x="no">Abbrechen</button><button class="btn pri" data-x="ok">OK</button></div></div>`;document.body.appendChild(d);
  d.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x==='ok'&&onOk(d)===false)return;d.remove()});const f=d.querySelector('input');if(f)f.focus()}
 // ---------- Aktionen ----------
-const act={
+var act={
  go:d=>{view=d.v;window.scrollTo(0,0);render()},
  filt:d=>{filt=d.v;render()},
  open:d=>{cur=d.id;view='report';window.scrollTo(0,0);render()},
@@ -366,7 +366,7 @@ act.connect=()=>{const sid=document.getElementById('sid').value.trim(),code=docu
   if(navigator.onLine)fetch(API+'?action=config&code='+encodeURIComponent(CODE)).then(r=>r.json()).then(j=>{if(j.ok){iput('kv','config',j.data);applyConfig(j.data);if(view==='list')render()}}).catch(()=>{});return}
  renderSetup('',qs.s,qs.c)})();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
-}
+})();
 </script>
 </body>
 </html>

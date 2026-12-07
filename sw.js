@@ -1,5 +1,5 @@
 // Offline-Speicher für die Prüfbericht-App
-var C='pb-v4';
+var C='pb-v5';
 var FILES=['./','index.html','manifest.json','icon.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!==C}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
