@@ -88,7 +88,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 <div id="bar"></div>
 <script>
 window.__step='html';
-function __show(t){var el=document.getElementById('app');if(el)el.innerHTML='<div class="card" style="margin:20px 0"><b>Technische Info für Nextfilter:</b><br>'+String(t).replace(/</g,'&lt;')+'<br><span class="muted">Version 6 · '+navigator.userAgent.replace(/</g,'&lt;')+'</span></div>'}
+function __show(t){var el=document.getElementById('app');if(el)el.innerHTML='<div class="card" style="margin:20px 0"><b>Technische Info für Nextfilter:</b><br>'+String(t).replace(/</g,'&lt;')+'<br><span class="muted">Version 7 · '+navigator.userAgent.replace(/</g,'&lt;')+'</span></div>'}
 window.onerror=function(m,src,l,c){__show('Fehler: '+m+' (Zeile '+l+':'+c+')')};
 window.addEventListener('unhandledrejection',function(e){__show('Fehler (async): '+(e.reason&&(e.reason.message||e.reason.code)||e.reason)+' bei '+window.__step)});
 setTimeout(function(){var el=document.getElementById('app');if(el&&el.textContent.indexOf('Wird geladen')>=0)__show('Start hängt bei Schritt: '+window.__step)},12000);
@@ -134,10 +134,16 @@ var blob2url=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>re
 var url2blob=u=>{const pr=u.split(','),bin=atob(pr[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(pr[0].match(/:(.*?);/)||[])[1]||'image/jpeg'})};
 async function lsGet(st,k){if(mem[st].has(k))return mem[st].get(k);try{const v=localStorage.getItem(lsKey(st,k));if(v==null)return undefined;return st==='photos'?url2blob(v):JSON.parse(v)}catch(e){return undefined}}
 async function lsPut(st,k,v){mem[st].set(k,v);try{localStorage.setItem(lsKey(st,k),st==='photos'?await blob2url(v):JSON.stringify(v))}catch(e){}}
-async function iget(store,key){const d=await idbP;if(!d)return lsGet(store,key);return new Promise(r=>{try{const q=d.transaction(store).objectStore(store).get(key);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)}catch(e){r(lsGet(store,key))}})}
-async function iput(store,key,val){const d=await idbP;if(!d)return lsPut(store,key,val);return new Promise(r=>{try{const t=d.transaction(store,'readwrite');t.objectStore(store).put(val,key);t.oncomplete=()=>r();t.onerror=()=>{r(lsPut(store,key,val))}}catch(e){r(lsPut(store,key,val))}})}
+async function idbGet(d,store,key){return new Promise(r=>{try{const q=d.transaction(store).objectStore(store).get(key);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)}catch(e){r(undefined)}})}
+// liest Haupt- UND Ersatzspeicher; beim Bericht-Stand gewinnt der neueste
+async function iget(store,key){const d=await idbP;const a=d?await idbGet(d,store,key):undefined;const b=await lsGet(store,key);
+ if(store==='kv'&&key==='state'&&a&&b)return (b.savedAt||0)>(a.savedAt||0)?b:a;return a!==undefined?a:b}
+async function iput(store,key,val){if(store==='kv')await lsPut(store,key,val);const d=await idbP;if(!d){if(store!=='kv')await lsPut(store,key,val);return}return new Promise(r=>{try{const t=d.transaction(store,'readwrite');t.objectStore(store).put(val,key);t.oncomplete=()=>r();t.onerror=()=>{r(store!=='kv'?lsPut(store,key,val):undefined)}}catch(e){r(store!=='kv'?lsPut(store,key,val):undefined)}})}
 async function idel(store,key){const d=await idbP;mem[store].delete(key);try{localStorage.removeItem(lsKey(store,key))}catch(e){}if(d){try{d.transaction(store,'readwrite').objectStore(store).delete(key)}catch(e){}}}
-var saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>iput('kv','state',JSON.parse(JSON.stringify(S))),300);paintSync();clearTimeout(syncT);syncT=setTimeout(syncAll,4000)}
+var saveT,stateLoaded=false;function flush(){clearTimeout(saveT);if(!stateLoaded)return Promise.resolve();S.savedAt=Date.now();return iput('kv','state',JSON.parse(JSON.stringify(S)))}
+function save(){clearTimeout(saveT);saveT=setTimeout(flush,250);paintSync();clearTimeout(syncT);syncT=setTimeout(syncAll,4000)}
+window.addEventListener('pagehide',()=>{flush()});document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 var anlagen=()=>ANL.concat(S.extra);
 var A=id=>anlagen().find(a=>a.id===id);
 function R(id){if(!S.reports[id])S.reports[id]={id,status:'offen',arb:['Wartung'],c:{},nt:{},w:{},bem:[],bemT:'',off:[],offT:'',rr:'',welche:'Jetzt Nextfilter',stamm:{},photos:[],updatedAt:0,dirty:false};return S.reports[id]}
@@ -210,7 +216,7 @@ function renderList(){const all=anlagen(),done=all.filter(a=>R(a.id).status==='f
   <span class="ty" style="margin-top:auto">${esc(stamm(a,r,'n'))} Filter${d?` · <b style="color:var(--bad)">${d} Mangel</b>`:''}${r.photos.length?` · ${r.photos.length} Foto${r.photos.length>1?'s':''}`:''}</span>
  </button>`}).join('')}
  <button class="card an" data-a="addanl" style="align-items:center;justify-content:center;border-style:dashed"><span style="font-size:30px;line-height:1">+</span><span class="nm" style="font-size:16px">Anlage hinzufügen</span></button></div>`;
- bar.innerHTML='';app.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center;margin-top:24px">Version 6</p>')}
+ bar.innerHTML='';app.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center;margin-top:24px">Version 7</p>')}
 function optBtns(r,i){return `<div class="opts" role="group" aria-label="${esc(i.l)}">${i.o.map(o=>{const on=r.c[i.k]===o,cls=on?(i.b.includes(o)?'on b':o==='entfällt'?'on n':'on'):'';return `<button class="opt ${cls}" aria-pressed="${on}" data-a="set" data-k="${i.k}" data-v="${esc(o)}">${esc(o)}</button>`}).join('')}</div>`}
 function itemRow(r,i){const bad=i.b.includes(r.c[i.k]);let extra='';
  if(bad)extra=`<div class="defect"><input class="f" data-nt="${i.k}" value="${esc(r.nt[i.k]||'')}" placeholder="Mangel kurz beschreiben">${photoBtn(i.k,'Foto')}${photoStrip(r,i.k)}</div>`;
@@ -358,7 +364,7 @@ async function connect(sid,code){const url='https://script.google.com/macros/s/'
   view='list';render();toast('Verbunden ✓')}
  catch(e){renderSetup(navigator.onLine?'Server nicht erreichbar. Server-ID prüfen.':'Kein Internet. Für die Einrichtung wird einmal Internet gebraucht.',sid,code)}}
 act.connect=()=>{let sid=document.getElementById('sid').value.trim(),code=document.getElementById('code').value.trim();const m1=sid.match(/[?&]s=([^&]+)/),m2=sid.match(/[?&]c=([^&]+)/);if(m1){if(m2&&!code)code=decodeURIComponent(m2[1]);sid=decodeURIComponent(m1[1])}else{const m3=sid.match(/macros\/s\/([^/]+)/);if(m3)sid=m3[1]}if(!sid||!code)return toast('Bitte beides eingeben');app.innerHTML='<p class="muted">Verbinde …</p>';connect(sid,code)};
-(async()=>{window.__step='speicher';const st=await iget('kv','state');window.__step='start';if(st&&st.meta){S=Object.assign(S,st);S.meta=Object.assign({},S.meta,st.meta)}if(!S.meta.datumManual)S.meta.datum=today();
+(async()=>{window.__step='speicher';const st=await iget('kv','state');window.__step='start';if(st&&st.meta){S=Object.assign(S,st);S.meta=Object.assign({},S.meta,st.meta)}stateLoaded=true;if(!S.meta.datumManual)S.meta.datum=today();
  const qs={};location.search.slice(1).split('&').forEach(kv=>{const i=kv.indexOf('=');if(i>0)qs[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))});
  window.__step='verbindung';const conn=await iget('kv','conn'),cfg=await iget('kv','config');window.__step='anzeige';
  if(qs.s&&qs.c&&(!conn||conn.sid!==qs.s||conn.code!==qs.c)){app.innerHTML='<p class="muted">Verbinde …</p>';return connect(qs.s,qs.c)}
