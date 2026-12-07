@@ -88,7 +88,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 <div id="bar"></div>
 <script>
 window.__step='html';
-function __show(t){var el=document.getElementById('app');if(el)el.innerHTML='<div class="card" style="margin:20px 0"><b>Technische Info für Nextfilter:</b><br>'+String(t).replace(/</g,'&lt;')+'<br><span class="muted">Version 5 · '+navigator.userAgent.replace(/</g,'&lt;')+'</span></div>'}
+function __show(t){var el=document.getElementById('app');if(el)el.innerHTML='<div class="card" style="margin:20px 0"><b>Technische Info für Nextfilter:</b><br>'+String(t).replace(/</g,'&lt;')+'<br><span class="muted">Version 6 · '+navigator.userAgent.replace(/</g,'&lt;')+'</span></div>'}
 window.onerror=function(m,src,l,c){__show('Fehler: '+m+' (Zeile '+l+':'+c+')')};
 window.addEventListener('unhandledrejection',function(e){__show('Fehler (async): '+(e.reason&&(e.reason.message||e.reason.code)||e.reason)+' bei '+window.__step)});
 setTimeout(function(){var el=document.getElementById('app');if(el&&el.textContent.indexOf('Wird geladen')>=0)__show('Start hängt bei Schritt: '+window.__step)},12000);
@@ -210,7 +210,7 @@ function renderList(){const all=anlagen(),done=all.filter(a=>R(a.id).status==='f
   <span class="ty" style="margin-top:auto">${esc(stamm(a,r,'n'))} Filter${d?` · <b style="color:var(--bad)">${d} Mangel</b>`:''}${r.photos.length?` · ${r.photos.length} Foto${r.photos.length>1?'s':''}`:''}</span>
  </button>`}).join('')}
  <button class="card an" data-a="addanl" style="align-items:center;justify-content:center;border-style:dashed"><span style="font-size:30px;line-height:1">+</span><span class="nm" style="font-size:16px">Anlage hinzufügen</span></button></div>`;
- bar.innerHTML='';app.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center;margin-top:24px">Version 5</p>')}
+ bar.innerHTML='';app.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center;margin-top:24px">Version 6</p>')}
 function optBtns(r,i){return `<div class="opts" role="group" aria-label="${esc(i.l)}">${i.o.map(o=>{const on=r.c[i.k]===o,cls=on?(i.b.includes(o)?'on b':o==='entfällt'?'on n':'on'):'';return `<button class="opt ${cls}" aria-pressed="${on}" data-a="set" data-k="${i.k}" data-v="${esc(o)}">${esc(o)}</button>`}).join('')}</div>`}
 function itemRow(r,i){const bad=i.b.includes(r.c[i.k]);let extra='';
  if(bad)extra=`<div class="defect"><input class="f" data-nt="${i.k}" value="${esc(r.nt[i.k]||'')}" placeholder="Mangel kurz beschreiben">${photoBtn(i.k,'Foto')}${photoStrip(r,i.k)}</div>`;
@@ -347,22 +347,22 @@ function applyConfig(cfg){KUNDE=cfg.kunde||{};if(!S.meta.ort&&KUNDE.ortKurz)S.me
 function renderSetup(msg,sid,code){view='setup';document.getElementById('ht').innerHTML='<b>Nextfilter Prüfbericht</b>Einrichtung';bar.innerHTML='';
  app.innerHTML=`<div class="card" style="max-width:520px;margin:30px auto"><h1>Willkommen</h1><p class="muted">Bitte den Link von Nextfilter verwenden oder Server-ID und Zugangscode eingeben. Dafür braucht das Gerät einmal Internet.</p>
  ${msg?`<div class="note" style="margin-bottom:10px">${esc(msg)}</div>`:''}
- <label class="l">Server-ID<input class="f" id="sid" value="${esc(sid||'')}" autocapitalize="off" autocorrect="off"></label>
+ <label class="l">Link von Nextfilter oder Server-ID<input class="f" id="sid" value="${esc(sid||'')}" autocapitalize="off" autocorrect="off"></label>
  <label class="l" style="margin-top:10px">Zugangscode<input class="f" id="code" value="${esc(code||'')}" autocapitalize="off" autocorrect="off"></label>
  <button class="btn pri" data-a="connect" style="width:100%;margin-top:14px">Verbinden</button></div>`}
 async function connect(sid,code){const url='https://script.google.com/macros/s/'+encodeURIComponent(sid)+'/exec';
  try{const r=await to(fetch(url+'?action=config&code='+encodeURIComponent(code)),30000);const j=await r.json();
   if(!j.ok)return renderSetup(j.error==='code'?'Zugangscode falsch.':'Verbindung fehlgeschlagen.',sid,code);
   API=url;CODE=code;applyConfig(j.data);await iput('kv','conn',{api:url,code,sid});await iput('kv','config',j.data);
-  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  try{history.replaceState(null,'',location.pathname+'?s='+encodeURIComponent(sid)+'&c='+encodeURIComponent(code))}catch(e){}
   view='list';render();toast('Verbunden ✓')}
  catch(e){renderSetup(navigator.onLine?'Server nicht erreichbar. Server-ID prüfen.':'Kein Internet. Für die Einrichtung wird einmal Internet gebraucht.',sid,code)}}
-act.connect=()=>{const sid=document.getElementById('sid').value.trim(),code=document.getElementById('code').value.trim();if(!sid||!code)return toast('Bitte beides eingeben');app.innerHTML='<p class="muted">Verbinde …</p>';connect(sid,code)};
+act.connect=()=>{let sid=document.getElementById('sid').value.trim(),code=document.getElementById('code').value.trim();const m1=sid.match(/[?&]s=([^&]+)/),m2=sid.match(/[?&]c=([^&]+)/);if(m1){if(m2&&!code)code=decodeURIComponent(m2[1]);sid=decodeURIComponent(m1[1])}else{const m3=sid.match(/macros\/s\/([^/]+)/);if(m3)sid=m3[1]}if(!sid||!code)return toast('Bitte beides eingeben');app.innerHTML='<p class="muted">Verbinde …</p>';connect(sid,code)};
 (async()=>{window.__step='speicher';const st=await iget('kv','state');window.__step='start';if(st&&st.meta){S=Object.assign(S,st);S.meta=Object.assign({},S.meta,st.meta)}if(!S.meta.datumManual)S.meta.datum=today();
  const qs={};location.search.slice(1).split('&').forEach(kv=>{const i=kv.indexOf('=');if(i>0)qs[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))});
  window.__step='verbindung';const conn=await iget('kv','conn'),cfg=await iget('kv','config');window.__step='anzeige';
  if(qs.s&&qs.c&&(!conn||conn.sid!==qs.s||conn.code!==qs.c)){app.innerHTML='<p class="muted">Verbinde …</p>';return connect(qs.s,qs.c)}
- if(conn&&cfg){API=conn.api;CODE=conn.code;applyConfig(cfg);render();syncAll();
+ if(conn&&cfg){try{if(!qs.s)history.replaceState(null,'',location.pathname+'?s='+encodeURIComponent(conn.sid)+'&c='+encodeURIComponent(conn.code))}catch(e){}API=conn.api;CODE=conn.code;applyConfig(cfg);render();syncAll();
   if(navigator.onLine)fetch(API+'?action=config&code='+encodeURIComponent(CODE)).then(r=>r.json()).then(j=>{if(j.ok){iput('kv','config',j.data);applyConfig(j.data);if(view==='list')render()}}).catch(()=>{});return}
  renderSetup('',qs.s,qs.c)})();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
