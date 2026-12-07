@@ -87,6 +87,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 <main id="app"><p class="muted">Wird geladen …</p></main>
 <div id="bar"></div>
 <script>
+window.__step='html';
+function __show(t){var el=document.getElementById('app');if(el)el.innerHTML='<div class="card" style="margin:20px 0"><b>Technische Info für Nextfilter:</b><br>'+String(t).replace(/</g,'&lt;')+'<br><span class="muted">Version 4 · '+navigator.userAgent.replace(/</g,'&lt;')+'</span></div>'}
+window.onerror=function(m,src,l,c){__show('Fehler: '+m+' (Zeile '+l+':'+c+')')};
+window.addEventListener('unhandledrejection',function(e){__show('Fehler (async): '+(e.reason&&(e.reason.message||e.reason.code)||e.reason)+' bei '+window.__step)});
+setTimeout(function(){var el=document.getElementById('app');if(el&&el.textContent.indexOf('Wird geladen')>=0)__show('Start hängt bei Schritt: '+window.__step)},12000);
+</script>
+<script>
 {
 let KUNDE={},ANL=[],LAST={};
 const CU3='Control Unit 3',S7='Siemens S7',H2F='FilterCube 2H + FVS',H4F='FilterCube 4H + FVS';
@@ -203,7 +210,7 @@ function renderList(){const all=anlagen(),done=all.filter(a=>R(a.id).status==='f
   <span class="ty" style="margin-top:auto">${esc(stamm(a,r,'n'))} Filter${d?` · <b style="color:var(--bad)">${d} Mangel</b>`:''}${r.photos.length?` · ${r.photos.length} Foto${r.photos.length>1?'s':''}`:''}</span>
  </button>`}).join('')}
  <button class="card an" data-a="addanl" style="align-items:center;justify-content:center;border-style:dashed"><span style="font-size:30px;line-height:1">+</span><span class="nm" style="font-size:16px">Anlage hinzufügen</span></button></div>`;
- bar.innerHTML='';}
+ bar.innerHTML='';app.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center;margin-top:24px">Version 4</p>')}
 function optBtns(r,i){return `<div class="opts" role="group" aria-label="${esc(i.l)}">${i.o.map(o=>{const on=r.c[i.k]===o,cls=on?(i.b.includes(o)?'on b':o==='entfällt'?'on n':'on'):'';return `<button class="opt ${cls}" aria-pressed="${on}" data-a="set" data-k="${i.k}" data-v="${esc(o)}">${esc(o)}</button>`}).join('')}</div>`}
 function itemRow(r,i){const bad=i.b.includes(r.c[i.k]);let extra='';
  if(bad)extra=`<div class="defect"><input class="f" data-nt="${i.k}" value="${esc(r.nt[i.k]||'')}" placeholder="Mangel kurz beschreiben">${photoBtn(i.k,'Foto')}${photoStrip(r,i.k)}</div>`;
@@ -351,9 +358,9 @@ async function connect(sid,code){const url='https://script.google.com/macros/s/'
   view='list';render();toast('Verbunden ✓')}
  catch(e){renderSetup(navigator.onLine?'Server nicht erreichbar. Server-ID prüfen.':'Kein Internet. Für die Einrichtung wird einmal Internet gebraucht.',sid,code)}}
 act.connect=()=>{const sid=document.getElementById('sid').value.trim(),code=document.getElementById('code').value.trim();if(!sid||!code)return toast('Bitte beides eingeben');app.innerHTML='<p class="muted">Verbinde …</p>';connect(sid,code)};
-(async()=>{const st=await iget('kv','state');if(st&&st.meta){S=Object.assign(S,st);S.meta=Object.assign({},S.meta,st.meta)}if(!S.meta.datumManual)S.meta.datum=today();
+(async()=>{window.__step='speicher';const st=await iget('kv','state');window.__step='start';if(st&&st.meta){S=Object.assign(S,st);S.meta=Object.assign({},S.meta,st.meta)}if(!S.meta.datumManual)S.meta.datum=today();
  const qs={};location.search.slice(1).split('&').forEach(kv=>{const i=kv.indexOf('=');if(i>0)qs[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))});
- const conn=await iget('kv','conn'),cfg=await iget('kv','config');
+ window.__step='verbindung';const conn=await iget('kv','conn'),cfg=await iget('kv','config');window.__step='anzeige';
  if(qs.s&&qs.c&&(!conn||conn.sid!==qs.s||conn.code!==qs.c)){app.innerHTML='<p class="muted">Verbinde …</p>';return connect(qs.s,qs.c)}
  if(conn&&cfg){API=conn.api;CODE=conn.code;applyConfig(cfg);render();syncAll();
   if(navigator.onLine)fetch(API+'?action=config&code='+encodeURIComponent(CODE)).then(r=>r.json()).then(j=>{if(j.ok){iput('kv','config',j.data);applyConfig(j.data);if(view==='list')render()}}).catch(()=>{});return}
