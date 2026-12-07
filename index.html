@@ -115,11 +115,21 @@ const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'
 let S={meta:{wareAU:'',serviceAU:'',pruefer:'Thorsten Fischedick',kundeName:'',ort:'',datum:today(),naechste:'12/2027',sigK:null,sigP:null,closed:false,updatedAt:0,dirty:false},reports:{},extra:[]};
 let view='list',cur=null,filt='alle',q='',idbOk=true,syncing=false,lastSync=0,syncErr='',urls={},API='',CODE='';
 // ---------- Speicher auf dem iPad (IndexedDB) ----------
-let idbP=new Promise((res)=>{try{const r=indexedDB.open('nf-pruefbericht',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('photos')};r.onsuccess=()=>res(r.result);r.onerror=()=>{idbOk=false;res(null)}}catch(e){idbOk=false;res(null)}});
+// iOS 14/15: indexedDB.open hängt manchmal – erst "aufwecken", dann mit Zeitlimit öffnen, sonst Ersatzspeicher
+function idbWake(){const ua=navigator.userAgent;if(!window.indexedDB||!indexedDB.databases||!/Safari/.test(ua)||/Chrome|Chromium|Android/.test(ua))return Promise.resolve();let t;return new Promise(res=>{const go=()=>{indexedDB.databases().then(res,res)};t=setInterval(go,100);go()}).then(()=>clearInterval(t))}
+let idbP=(async()=>{try{if(!window.indexedDB)throw 0;await Promise.race([idbWake(),new Promise(r=>setTimeout(r,1500))]);
+ return await new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(tm);if(!v)idbOk=false;res(v)};const tm=setTimeout(()=>fin(null),5000);
+  const r=indexedDB.open('nf-pruefbericht',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('photos')};r.onsuccess=()=>fin(r.result);r.onerror=()=>fin(null);r.onblocked=()=>fin(null)})}
+ catch(e){idbOk=false;return null}})();
 const mem={kv:new Map(),photos:new Map()};
-async function iget(store,key){const d=await idbP;if(!d)return mem[store].get(key);return new Promise(r=>{try{const q=d.transaction(store).objectStore(store).get(key);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)}catch(e){r(undefined)}})}
-async function iput(store,key,val){const d=await idbP;if(!d){mem[store].set(key,val);return}return new Promise(r=>{try{const t=d.transaction(store,'readwrite');t.objectStore(store).put(val,key);t.oncomplete=()=>r();t.onerror=()=>{idbOk=false;mem[store].set(key,val);r()}}catch(e){idbOk=false;mem[store].set(key,val);r()}})}
-async function idel(store,key){const d=await idbP;if(!d){mem[store].delete(key);return}try{d.transaction(store,'readwrite').objectStore(store).delete(key)}catch(e){}}
+const lsKey=(st,k)=>'pb_'+st+'_'+k;
+const blob2url=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=rej;f.readAsDataURL(b)});
+const url2blob=u=>{const pr=u.split(','),bin=atob(pr[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(pr[0].match(/:(.*?);/)||[])[1]||'image/jpeg'})};
+async function lsGet(st,k){if(mem[st].has(k))return mem[st].get(k);try{const v=localStorage.getItem(lsKey(st,k));if(v==null)return undefined;return st==='photos'?url2blob(v):JSON.parse(v)}catch(e){return undefined}}
+async function lsPut(st,k,v){mem[st].set(k,v);try{localStorage.setItem(lsKey(st,k),st==='photos'?await blob2url(v):JSON.stringify(v))}catch(e){}}
+async function iget(store,key){const d=await idbP;if(!d)return lsGet(store,key);return new Promise(r=>{try{const q=d.transaction(store).objectStore(store).get(key);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)}catch(e){r(lsGet(store,key))}})}
+async function iput(store,key,val){const d=await idbP;if(!d)return lsPut(store,key,val);return new Promise(r=>{try{const t=d.transaction(store,'readwrite');t.objectStore(store).put(val,key);t.oncomplete=()=>r();t.onerror=()=>{r(lsPut(store,key,val))}}catch(e){r(lsPut(store,key,val))}})}
+async function idel(store,key){const d=await idbP;mem[store].delete(key);try{localStorage.removeItem(lsKey(store,key))}catch(e){}if(d){try{d.transaction(store,'readwrite').objectStore(store).delete(key)}catch(e){}}}
 let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>iput('kv','state',JSON.parse(JSON.stringify(S))),300);paintSync();clearTimeout(syncT);syncT=setTimeout(syncAll,4000)}
 const anlagen=()=>ANL.concat(S.extra);
 const A=id=>anlagen().find(a=>a.id===id);
@@ -135,7 +145,7 @@ const to=(p,ms=25000)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({
 const d2b=u=>{const bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:'image/png'})};
 const pending=()=>Object.values(S.reports).filter(r=>r.dirty).length+(S.meta.dirty?1:0);
 function paintSync(){const p=pending(),on=navigator.onLine;let cls='',txt='';
- if(syncErr){cls='off';txt=syncErr}else if(!idbOk)txt='Achtung: Gerätespeicher nicht verfügbar';
+ if(syncErr){cls='off';txt=syncErr}else if(!idbOk&&pending())txt='Ersatzspeicher aktiv – bald übertragen';
  else if(!on){cls='off';txt=p?`Offline · ${p} auf dem Gerät gespeichert`:'Offline · alles gespeichert'}
  else if(p){cls='wait';txt=syncing?'Wird übertragen …':`${p} warten auf Übertragung`}
  else{cls='ok';txt=lastSync?'Übertragen '+new Date(lastSync).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'Alles übertragen'}
