@@ -88,14 +88,18 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 <div id="bar"></div>
 <script>
 window.__step='html';
-function __show(t){var el=document.getElementById('app');if(el)el.innerHTML='<div class="card" style="margin:20px 0"><b>Technische Info für Nextfilter:</b><br>'+String(t).replace(/</g,'&lt;')+'<br><span class="muted">Version 7 · '+navigator.userAgent.replace(/</g,'&lt;')+'</span></div>'}
+function __show(t){var el=document.getElementById('app');if(el)el.innerHTML='<div class="card" style="margin:20px 0"><b>Technische Info für Nextfilter:</b><br>'+String(t).replace(/</g,'&lt;')+'<br><span class="muted">Version 9 · '+navigator.userAgent.replace(/</g,'&lt;')+'</span></div>'}
 window.onerror=function(m,src,l,c){__show('Fehler: '+m+' (Zeile '+l+':'+c+')')};
 window.addEventListener('unhandledrejection',function(e){__show('Fehler (async): '+(e.reason&&(e.reason.message||e.reason.code)||e.reason)+' bei '+window.__step)});
 setTimeout(function(){var el=document.getElementById('app');if(el&&el.textContent.indexOf('Wird geladen')>=0)__show('Start hängt bei Schritt: '+window.__step)},12000);
 </script>
+
 <script>
 (function(){
-var KUNDE={},ANL=[],LAST={};
+var VERSION='9';
+var ADIENT_WID='w-adient-2026-12';
+var SEED={"kunden": [{"id": "adient", "kunde": {"name": "Adient Components Ltd. & Co. KG", "str": "Industriestraße 1", "ort": "67806 Rockenhausen", "ap": "Frau Miriam Kessler", "mail": "miriam.kessler@adient.com", "kurz": "Adient Rockenhausen", "ortKurz": "Rockenhausen", "letzte": "12/2025", "id": "adient"}, "anlagen": [{"id": "a06", "name": "6 + 6.1", "typ": "FilterCube 2H + FVS", "mnr": "A13462910011001 + 6.1", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["4,7", "4,8", "4,8"], "dp": "15,6", "ud": "13,9", "h": "12775", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"]}, {"id": "a07", "name": "7", "typ": "FilterCube 2H + FVS", "mnr": "A134629100110002 + A27139810151001", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["4,8", "4,7", "4,7"], "dp": "15,7", "ud": "14,7", "h": "38767", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"], "hin": "2025 als „7 + ?“ eingetragen – FVS-Bezeichnung prüfen"}, {"id": "a14", "name": "14 + 14.1", "typ": "FilterCube 2H + FVS", "mnr": "A16560510011001 + A16560510021002", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["3,9", "4,0", "3,9"], "dp": "17,8", "ud": "16,7", "h": "23767", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr", "FVS stark verschmutzt – muss gereinigt werden"]}, {"id": "a15", "name": "15 + 15.1", "typ": "FilterCube 2H + FVS", "mnr": "A16560510011002 + A16560510021001", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["3,8", "3,8", "3,7"], "dp": "16,3", "ud": "16,7", "h": "7953", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr", "FVS stark verschmutzt – muss gereinigt werden"]}, {"id": "a19", "name": "19 + 19.1", "typ": "FilterCube 2H + FVS", "mnr": "A15499610011001 + A15499610021001", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["4,8", "5,0", "4,8"], "dp": "18,5", "ud": "7,7", "h": "39198", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr", "FVS stark verschmutzt – muss gereinigt werden"]}, {"id": "b110", "name": "16A1 Zelle 110", "typ": "FilterCube 2H + FVS", "mnr": "A15057810011001 + A15057810021001", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["3,4", "3,5", "3,6"], "dp": "13,1", "ud": "12,9", "h": "11227", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"], "alt": "Schmutz im Reinraum (Pneumatikgehäuse), wahrscheinlich Filterdurchbruch"}, {"id": "b115", "name": "16A1 Zelle 115", "typ": "FilterCube 2H + FVS", "mnr": "A15057810011002 + A15057810021002", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["4,1", "4,2", "4,1"], "dp": "15,5", "ud": "9,8", "h": "8047", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr", "Ein-/Ausschalter FVS leicht defekt – sollte getauscht werden"]}, {"id": "b20", "name": "16A1 20 + 16A5", "typ": "FilterCube 2H + FVS", "mnr": "A16655710011001 + 16A5", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["3,4", "3,5", "3,4"], "dp": "20,9", "ud": "7,3", "h": "7553", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"]}, {"id": "c12", "name": "A141 12", "typ": "FilterCube 2H + FVS", "mnr": "A14350110011001 + A14350110021001", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["4,1", "4,2", "4,4"], "dp": "16,7", "ud": "15,9", "h": "35400", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"]}, {"id": "c13", "name": "A141 13", "typ": "FilterCube 2H + FVS", "mnr": "A14350110011002 + A14350110021002", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["3,8", "4,0", "3,9"], "dp": "14,1", "ud": "18,7", "h": "9876", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"]}, {"id": "c110", "name": "A141 Z110", "typ": "FilterCube 2H", "mnr": "A12107310011001", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["4,0", "4,1", "4,2"], "dp": "14,6", "ud": "15,2", "h": "42456", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"]}, {"id": "c115", "name": "A141 Z115", "typ": "FilterCube 2H + FVS", "mnr": "A12107310011002", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["5,1", "5,1", "5,1"], "dp": "14,5", "ud": "15,0", "h": "25582", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"]}, {"id": "ce110", "name": "A141 ZE110", "typ": "FilterCube 2H", "mnr": "A13367610021002", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["4,1", "4,4", "4,2"], "dp": "16,4", "ud": "15,8", "h": "41859", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"]}, {"id": "ce115", "name": "A141 ZE115", "typ": "FilterCube 2H + FVS", "mnr": "A13367610021001", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["5,1", "5,3", "5,2"], "dp": "15,7", "ud": "16,6", "h": "1958", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"]}, {"id": "d110", "name": "Absaugung ZE 110", "typ": "FilterCube 2H + FVS", "mnr": "901701001101 + 4.1 (FVS)", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["3,0", "3,1", "3,2"], "dp": "16,2", "ud": "9,5", "h": "47983", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"], "hin": "Steuerung zeigt Seriennr. 9017010011001 – Maschinennummer prüfen"}, {"id": "d115", "name": "Absaugung ZE 115", "typ": "FilterCube 2H + FVS", "mnr": "9017110011001 + 5.1 (FVS)", "st": "Control Unit 3", "kw": "4,0", "n": 2, "l": ["3,9", "4,0", "4,3"], "dp": "13,1", "ud": "12,9", "h": "46593", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"]}, {"id": "rh1", "name": "RH1 + 2.1", "typ": "FilterCube 2N-MV + FVS", "mnr": "9249510011001 + 2.1", "st": "Control Unit 3", "kw": "3,0", "n": 2, "l": ["2,7", "3,0", "3,0"], "dp": "22,9", "ud": "12,7", "h": "63314", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr", "FVS Wasserstand sehr niedrig – muss befüllt werden", "FVS stark verschmutzt – muss gereinigt werden"]}, {"id": "asic", "name": "Zelle 110 Asic Robotics", "typ": "FilterCube 2H + FVS", "mnr": "P72269510011001 + ?", "st": "Siemens S7", "kw": "3,0", "n": 2, "l": ["4,3", "4,3", "4,2"], "dp": "22,9", "ud": "12,7", "h": "217", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr", "FVS Wasserstand sehr niedrig – muss befüllt werden", "FVS stark verschmutzt – muss gereinigt werden"], "alt": "Schmutz im Reinraum (Pneumatikgehäuse), wahrscheinlich Filterdurchbruch", "hin": "FVS-Nummer fehlt noch"}, {"id": "z18", "name": "Zelle 18", "typ": "FilterCube 4H + FVS", "mnr": "A16163810061001 + A18303310041001", "st": "Siemens S7", "kw": "7,5", "n": 4, "l": ["3,2", "3,3", "3,3"], "dp": "9,1", "ud": "22", "h": "40331", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr", "Fassentleerung (Gehäuse) muss gereinigt werden"]}, {"id": "z127", "name": "Zelle 127&128", "typ": "FilterCube 4H + FVS", "mnr": "A16181110111001 + A18186310041001", "st": "Siemens S7", "kw": "7,5", "n": 4, "l": ["4,5", "5,0", "5,1"], "dp": "12,7", "ud": "22,1", "h": "26642", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr", "Fassentleerung (Gehäuse) muss gereinigt werden"]}, {"id": "z137", "name": "Zelle 137", "typ": "FilterCube 4H + FVS", "mnr": "A16225610111001 + A18582310031001", "st": "Siemens S7", "kw": "4,0", "n": 4, "l": ["1,8", "1,8", "1,9"], "dp": "4,1", "ud": "20", "h": "39796", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr", "Fassentleerung (Gehäuse) muss gereinigt werden"], "hin": "2025 im Bericht als „Zelle 132“ eingetragen – Bezeichnung prüfen"}, {"id": "proto", "name": "Prototypenbau", "typ": "FilterCube 4H + FVS", "mnr": "A21595510041001 + P54596010011001", "st": "Siemens S7", "kw": "4,0", "n": 4, "l": ["3,3", "2,7", "2,7"], "dp": "10,5", "ud": "16", "h": "5765", "off": ["Rohrleitungen bauseits reinigen – erhöhte Brandgefahr"]}], "last": {"a14": {"aart": "Automatik", "dp": "17,8", "ud": "16,7", "h": "23767", "zyk": "195947", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:05", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "2000", "skin": "453", "prog": "1471", "sn": "A16560510011001", "dosv": "3s", "dosd": "10s", "psens": "Nein", "dosm": "Start & Abr.", "dp_n": "1,4", "ud_n": "31,8", "skin_n": "2000"}, "a15": {"aart": "Automatik", "dp": "16,3", "ud": "16,7", "h": "7953", "zyk": "27079", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:15", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "2000", "skin": "457", "prog": "1471", "sn": "A16560510011002", "dosv": "3s", "dosd": "10s", "psens": "Nein", "dosm": "Start & Abr.", "dp_n": "2,1", "ud_n": "29,8", "skin_n": "2000"}, "b20": {"aart": "Automatik", "dp": "20,9", "ud": "7,3", "h": "7553", "zyk": "185315", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:15", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "2000", "skin": "-10", "prog": "1471", "sn": "A16655710011001", "dosv": "3s", "dosd": "10s", "psens": "Nein", "dosm": "Aus", "dp_n": "3,6", "ud_n": "17,4", "skin_n": "2000"}, "b110": {"aart": "Automatik", "dp": "13,1", "ud": "12,9", "h": "11227", "zyk": "12917", "abeg": "16", "aend": "15", "aalarm": "26", "aalle": "0:05", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "1000", "skin": "-63", "prog": "1471", "sn": "A15057810011001", "dosv": "3s", "dosd": "10s", "psens": "Nein", "dosm": "Aus", "dp_n": "0,7", "ud_n": "26,3", "skin_n": "1000"}, "b115": {"aart": "Automatik", "dp": "15,5", "ud": "9,8", "h": "8047", "zyk": "71756", "abeg": "16", "aend": "15", "aalarm": "26", "aalle": "0:10", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "1000", "skin": "200", "prog": "1371", "sn": "A15057810011002", "dosd": "10s", "psens": "Nein", "dosm": "Aus", "dp_n": "2,7", "ud_n": "21,1", "skin_n": "1000"}, "a19": {"aart": "Automatik", "dp": "18,5", "ud": "7,7", "h": "39198", "zyk": "48193", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:15", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "1000", "skin": "215", "prog": "1371", "sn": "A15499610011001", "dosv": "3s", "dosd": "10s", "psens": "Nein", "dosm": "Start & Abr.", "dp_n": "7,6", "ud_n": "12,5", "skalle_n": "2000", "skin_n": "2000"}, "a06": {"aart": "Automatik", "dp": "15,6", "ud": "13,9", "h": "12775", "zyk": "311151", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:10", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "1000", "skin": "732", "prog": "1370", "sn": "A134629100110001", "psens": "Nein", "dosm": "Aus", "dp_n": "3,6", "ud_n": "23,9", "skalle_n": "2000", "skin_n": "2000"}, "a07": {"aart": "Automatik", "dp": "15,7", "ud": "14,7", "h": "38767", "zyk": "114132", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:10", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "1000", "skin": "873", "prog": "1370", "sn": "A134629100110002", "psens": "Nein", "dp_n": "4,9", "ud_n": "23,4", "skalle_n": "2000", "skin_n": "2000"}, "c12": {"aart": "Automatik", "dp": "16,7", "ud": "15,9", "h": "35400", "zyk": "565686", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:10", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "2000", "skin": "399", "prog": "1371", "sn": "A14350110011001", "psens": "Nein", "dosm": "Aus", "dp_n": "1,7", "ud_n": "29,4", "skin_n": "2000"}, "c13": {"aart": "Automatik", "dp": "14,1", "ud": "18,7", "h": "9876", "zyk": "41705", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:10", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "2000", "skin": "524", "prog": "1371", "sn": "A14350110011002", "psens": "Nein", "dp_n": "1,1", "ud_n": "31,6", "skin_n": "2000"}, "c110": {"aart": "Automatik", "dp": "14,6", "ud": "15,2", "h": "42456", "zyk": "255816", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:15", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "2000", "skin": "203", "prog": "1367", "sn": "A12107310011001", "psens": "Nein", "dosm": "Aus", "dp_n": "1,4", "ud_n": "29,3", "skin_n": "2000"}, "c115": {"aart": "Automatik", "dp": "14,5", "ud": "15,0", "h": "25582", "zyk": "78658", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:15", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "2000", "skin": "1362", "prog": "1367", "sn": "A12107310011002", "psens": "Nein", "dosm": "Aus", "dp_n": "3,4", "ud_n": "21,2", "skin_n": "2000"}, "ce110": {"aart": "Automatik", "dp": "16,4", "ud": "15,8", "h": "41859", "zyk": "219936", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:10", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "2000", "skin": "45", "prog": "1370", "sn": "A13367610021002", "psens": "Nein", "dosm": "Aus", "dp_n": "1,7", "ud_n": "28", "skin_n": "2000"}, "ce115": {"aart": "Automatik", "dp": "15,7", "ud": "16,6", "h": "1958", "zyk": "91397", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:10", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "2000", "skin": "116", "prog": "1370", "sn": "A13367610021002", "psens": "Nein", "dosm": "Aus", "dp_n": "5,4", "ud_n": "18,1", "skin_n": "2000"}, "d110": {"aart": "Automatik", "dp": "16,2", "ud": "9,5", "h": "47983", "zyk": "19609", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:10", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "2000", "skin": "206", "prog": "1308", "sn": "9017010011001", "psens": "Nein", "dosm": "Aus", "dp_n": "0,5", "ud_n": "31,9", "skin_n": "2000"}, "d115": {"aart": "Automatik", "dp": "13,1", "ud": "12,9", "h": "46593", "zyk": "127688", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:10", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "1000", "skin": "85", "prog": "1304", "sn": "9017110011001", "psens": "Nein", "dosm": "Aus", "dp_n": "1,6", "ud_n": "32,5", "skin_n": "1000"}, "proto": {"aart": "Automatik", "dp": "10,5", "ud": "16", "h": "5765", "zyk": "1886", "abeg": "10", "aend": "8", "aalarm": "20", "aalle": "0:10", "ain": "Zeit", "vauf": "100ms", "vpause": "20s", "vanz": "4", "nrein": "5", "skalle": "1000", "skin": "220", "prog": "S7_FC_FU_V13", "sn": "A16225610111001", "psens": "Ein", "vmod": "Ein", "vvor": "16", "strom": "4,6", "drehz": "47,6", "dosm": "Aus", "skin_n": "1000"}, "rh1": {"aart": "Automatik", "dp": "22,9", "ud": "12,7", "h": "63314", "zyk": "722283", "abeg": "17", "aend": "15", "aalarm": "30", "aalle": "0:03", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "3000", "skin": "2927", "prog": "1304", "sn": "9249510011001", "dosv": "3s", "dosd": "10s", "psens": "Nein", "dosm": "Aus", "dp_n": "1,2", "ud_n": "23,8", "skalle_n": "2000", "skin_n": "2000"}, "asic": {"aart": "Automatik", "dp": "22,9", "ud": "12,7", "h": "217", "zyk": "1115", "abeg": "17", "aend": "15", "aalarm": "25", "aalle": "0:03", "ain": "Druck und Hand", "vauf": "100ms", "vpause": "30s", "vanz": "2", "nrein": "5", "skalle": "1000", "skin": "783", "prog": "Siemens S7", "sn": "P72269510011001", "dosv": "3s", "psens": "Nein", "dosm": "Aus", "dp_n": "2,4", "ud_n": "26,3"}, "z127": {"aart": "Automatik", "dp": "12,7", "ud": "22,1", "h": "26642", "zyk": "12491", "abeg": "13", "aend": "11", "aalarm": "20", "aalle": "0:10", "ain": "Zeit", "vauf": "100ms", "vpause": "20s", "vanz": "4", "nrein": "5", "prog": "S7_FC_FU_V13", "sn": "A16225610111001", "dosv": "2s", "psens": "Aus", "vmod": "Ein", "vvor": "22", "strom": "6,7", "drehz": "47,9", "dosm": "Start & Abr."}, "z137": {"aart": "Automatik", "dp": "4,1", "ud": "20", "h": "39796", "zyk": "5364", "abeg": "8", "aend": "6", "aalarm": "25", "aalle": "0:10", "ain": "Zeit", "vauf": "100ms", "vpause": "30s", "vanz": "4", "nrein": "5", "prog": "S7_FC_FU_V13", "sn": "A16225610111001", "dosv": "2s", "psens": "Aus", "vmod": "Ein", "vvor": "20", "strom": "3,1", "drehz": "44,6", "dosm": "Start & Abr."}, "z18": {"aart": "Automatik", "dp": "9,1", "ud": "22", "h": "40331", "zyk": "0 (resetet?)", "abeg": "11", "aend": "9", "aalarm": "30", "aalle": "0:10", "ain": "Zeit", "vauf": "100ms", "vpause": "20s", "vanz": "4", "nrein": "5", "prog": "S7_FC_FU_V13", "sn": "A16163810061001", "dosv": "2s", "psens": "Aus", "vmod": "Ein", "vvor": "22", "strom": "4,2", "drehz": "48,4", "dosm": "Start & Abr."}}}, {"id": "beine", "kunde": {"id": "beine", "name": "Metallbearbeitung Beine GmbH", "str": "Hansestraße 12", "ort": "59590 Geseke", "ap": "Marc Gerken", "mail": "", "kurz": "Beine Geseke", "ortKurz": "Geseke", "letzte": "11/2025"}, "anlagen": [{"id": "fc1", "name": "Anlage 1", "herst": "TEKA", "typ": "FilterCube 4H", "mnr": "A21580910021003", "st": "Siemens S7", "kw": "11", "n": 4, "l": [], "dp": "23,6", "ud": "6,5", "h": "4484", "off": ["Ansaugrohrleitung / Gitter sollten bauseits gereinigt werden - Erhöhte Brandgefahr"], "alt": "2025 Filterwechsel (Nextfilter) · Volumenstrom nach Wechsel Ø 13,3 m/s"}, {"id": "fc2", "name": "Anlage 2", "herst": "TEKA", "typ": "FilterCube 4H", "mnr": "A21580910021002", "st": "Siemens S7", "kw": "11", "n": 4, "l": [], "dp": "24,9", "ud": "5,9", "h": "3595", "off": ["Ansaugrohrleitung / Gitter sollten bauseits gereinigt werden - Erhöhte Brandgefahr"], "alt": "2025 Filterwechsel (Nextfilter) · Volumenstrom nach Wechsel Ø 12,7 m/s"}, {"id": "fc3", "name": "Anlage 3", "herst": "TEKA", "typ": "FilterCube 4H", "mnr": "A21580910021001", "st": "Siemens S7", "kw": "11", "n": 4, "l": [], "dp": "26,9", "ud": "5,8", "h": "2976", "off": ["Ansaugrohrleitung / Gitter sollten bauseits gereinigt werden - Erhöhte Brandgefahr", "Die Zugänglichkeit zu der Filteranlage sollte optimiert werden / Tisch direkt vor der Filteranlage macht den Zugang schwer zugänglich / Tisch sollte anders positioniert werden", "eltektrischer Anschluss ist über einen 32A Anschluss mit einem 16A Adapter an einer 16A Steckdose angeschlossen und demnach zu schwach abgesichert, sodass die Sicherung immer wieder rausfliegt."], "alt": "2025 Filterwechsel (Nextfilter) · Volumenstrom nach Wechsel Ø 14,6 m/s"}, {"id": "fc4", "name": "Anlage 4", "herst": "TEKA", "typ": "FilterCube 4H", "mnr": "A21580910021004", "st": "Siemens S7", "kw": "11", "n": 4, "l": [], "dp": "20,8", "ud": "7,4", "h": "4314", "off": ["Ansaugrohrleitung / Gitter sollten bauseits gereinigt werden - Erhöhte Brandgefahr"], "alt": "2025 Filterwechsel (Nextfilter) · Volumenstrom nach Wechsel Ø 13,4 m/s"}, {"id": "cm1", "name": "Kabine 22", "herst": "TEKA", "typ": "CartMaster Wand", "mnr": "A16595610011001", "st": "Control Unit 3", "kw": "2,2", "n": 2, "l": [], "dp": "14,3", "ud": "10,4", "h": "8447", "off": ["Absaugarme müssen gereinigt werden - Erhöhte Brandgefahr", "Funkenfallen sollten gereinigt werden - Erhöhte Brandgefahr"], "alt": "2025 kein Filterwechsel · Volumenstrom 2x 14 m/s"}, {"id": "cm2", "name": "Kabine 23", "herst": "TEKA", "typ": "CartMaster Wand", "mnr": "A14228510011002", "st": "Control Unit 3", "kw": "2,2", "n": 2, "l": [], "dp": "15,0", "ud": "11,9", "h": "6674", "off": ["Absaugarme müssen gereinigt werden - Erhöhte Brandgefahr", "Funkenfallen sollten gereinigt werden - Erhöhte Brandgefahr"], "alt": "2025 kein Filterwechsel · Volumenstrom 1x 16 m/s"}, {"id": "cm3", "name": "Kabine ?", "herst": "TEKA", "typ": "CartMaster Wand", "mnr": "A14228510011001", "st": "Control Unit 3", "kw": "2,2", "n": 2, "l": [], "dp": "27,1", "ud": "2,8", "h": "5463", "off": ["Absaugarme müssen gereinigt werden - Erhöhte Brandgefahr", "Funkenfallen sollten gereinigt werden - Erhöhte Brandgefahr", "Filteralarm fast erreicht => Filter sollten bald getauscht werden => Saugleistung unter gesetzlicher Rohrleitungsgeschwindigkeit von 12/ms"], "alt": "2025 kein Filterwechsel · Volumenstrom 2x 8 m/s", "hin": "Kundenbenennung 2025 unklar („Kabine ?“) und Maschinennummer A14228510011001 steht 2025 auch bei „Roboter“ – bitte vor Ort prüfen und korrigieren."}, {"id": "cm4", "name": "Roboter", "herst": "TEKA", "typ": "CartMaster Wand", "mnr": "A14228510011001", "st": "Control Unit 3", "kw": "2,2", "n": 2, "l": [], "dp": "24,7", "ud": "2,1", "h": "10718", "off": ["Rohrleitungen müssen gereinigt werden - Erhöhte Brandgefahr", "Funkenfallen sollten gereinigt werden - Erhöhte Brandgefahr", "Filteralarm fast erreicht => Filter sollten bald getauscht werden => Saugleistung unter gesetzlicher Rohrleitungsgeschwindigkeit von 12/ms", "Türdichtung (Pneumatikgehäuse) sollte getauscht werden"], "alt": "2025 kein Filterwechsel · Volumenstrom 2x 8 m/s", "hin": "Maschinennummer A14228510011001 steht 2025 auch bei „Kabine ?“ – bitte vor Ort prüfen."}], "last": {"fc1": {"aart": "Automatik", "dp": "23,6", "ud": "6,5", "h": "4484", "zyk": "55914", "abeg": "18", "aend": "17", "aalarm": "30", "vauf": "100ms", "vpause": "30", "vanz": "4", "nrein": "5", "prog": "FC4_SD_V15.3.3", "sn": "A21580910021003", "psens": "Aus", "dp_n": "12,0", "ud_n": "10,3"}, "fc2": {"aart": "Automatik", "dp": "24,9", "ud": "5,9", "h": "3595", "zyk": "41693", "abeg": "18", "aend": "17", "aalarm": "30", "vauf": "100ms", "vpause": "30", "vanz": "4", "nrein": "5", "prog": "FC4_SD_V15.3.3", "sn": "A21580910021002", "psens": "Aus", "dp_n": "12,7", "ud_n": "9,4"}, "fc3": {"aart": "Automatik", "dp": "26,9", "ud": "5,8", "h": "2976", "zyk": "31053", "abeg": "18", "aend": "17", "aalarm": "30", "vauf": "100ms", "vpause": "30", "vanz": "4", "nrein": "5", "prog": "FC4_SD_V15.3.3", "sn": "A21580910021001", "psens": "Aus", "dp_n": "12,1", "ud_n": "10,2"}, "fc4": {"aart": "Automatik", "dp": "20,8", "ud": "7,4", "h": "4314", "zyk": "52846", "abeg": "18", "aend": "17", "aalarm": "30", "vauf": "100ms", "vpause": "30", "vanz": "4", "nrein": "5", "prog": "FC4_SD_V15.3.3", "sn": "A21580910021004", "psens": "Aus", "dp_n": "11,8", "ud_n": "10,5"}, "cm1": {"aart": "Automatik", "dp": "14,3", "ud": "10,4", "h": "8447", "zyk": "89000", "abeg": "16", "aend": "15,5", "aalarm": "30", "aalle": "0,05", "vauf": "100", "vpause": "20", "vanz": "2", "nrein": "5", "skalle": "1000", "skin": "601", "prog": "1371", "sn": "A16595610011001", "skin_n": "1000"}, "cm2": {"aart": "Automatik", "dp": "15,0", "ud": "11,9", "h": "6674", "zyk": "157297", "abeg": "16", "aend": "15,5", "aalarm": "30", "aalle": "0,11", "vauf": "100", "vpause": "30", "vanz": "2", "nrein": "5", "skalle": "1000", "skin": "230", "prog": "1471", "sn": "A14228510011002", "skin_n": "1000"}, "cm3": {"aart": "Automatik", "dp": "27,1", "ud": "2,8", "h": "5463", "zyk": "29144", "abeg": "16", "aend": "15,5", "aalarm": "30", "aalle": "0,05", "vauf": "100", "vpause": "20", "vanz": "2", "nrein": "5", "skalle": "1000", "skin": "812", "prog": "1471", "sn": "A14228510011001", "skin_n": "1000"}, "cm4": {"aart": "Automatik", "dp": "24,7", "ud": "2,1", "h": "10718", "zyk": "102319", "abeg": "16", "aend": "15,5", "aalarm": "30", "aalle": "0,05", "vauf": "100", "vpause": "20", "vanz": "2", "nrein": "5", "skalle": "1000", "skin": "143", "prog": "1471", "sn": "A14228510011001", "skin_n": "1000"}}}], "wartungen": [{"id": "w-adient-2026-12", "kid": "adient", "kundeName": "Adient Components Ltd. & Co. KG", "kurz": "Adient Rockenhausen", "datum": "08.12.2026", "datumIso": "2026-12-08", "wareAU": "AB-26378", "serviceAU": "AB-26378", "anzahl": 22, "fertig": 22, "closed": true, "ordnerUrl": "https://drive.google.com/drive/folders/1B4vcduFJY8BPNo5fBBkyOHY3XEf5CoxE"}]};
+var KUNDE={},ANL=[],LAST={},KREC=null;
 var CU3='Control Unit 3',S7='Siemens S7',H2F='FilterCube 2H + FVS',H4F='FilterCube 4H + FVS';
 var RR='Rohrleitungen bauseits reinigen – erhöhte Brandgefahr',FVSV='FVS stark verschmutzt – muss gereinigt werden',FVSW='FVS Wasserstand sehr niedrig – muss befüllt werden',FASS='Fassentleerung (Gehäuse) muss gereinigt werden';
 var YN=['Ja','Nein'],ION=['i.O.','n.O.','entfällt'],IO2=['i.O.','n.O.'],YNE=['Ja','Nein','entfällt'];
@@ -114,15 +118,20 @@ var SETK=['aart','abeg','aend','aalarm','aalle','ain','vauf','vpause','vanz','nr
 var PARAMS=[['dp','Delta P (mbar)'],['ud','Unterdruck (mbar)'],['h','Betriebsstunden (h)'],['zyk','Abreinigungszyklen'],['aart','Abreinigungsart',['Automatik','Manuell','Aus']],['abeg','Abreinigungsbeginn (mbar)'],['aend','Abreinigungsende (mbar)'],['aalarm','Abreinigungsalarm (mbar)'],['aalle','Abreinigung alle'],['ain','Abreinigung in'],['vauf','Abreinigung Ventilöffnung (s)'],['vpause','Abreinigung Ventilpause (s)'],['vanz','Abreinigung Ventilanzahl'],['nrein','Nachreinigungsanzahl'],['skalle','Sichtkontrolle alle (h)'],['skin','Sichtkontrolle in (h)'],['prog','Steuerung Programmversion'],['sn','Steuerung Seriennummer'],['dosv','Dosierventil (s)'],['dosm','Dosiereinheit Modus',['Start & Abr.','Start','Aus']],['dosd','Dosierverzögerung'],['psens','Partikelsensor'],['vmod','Volumenstrommodus'],['vvor','Volumenstromvorgabe (mbar)'],['strom','Strom (A)'],['drehz','Drehzahl (Hz)']];
 var MED=['Filterpatrone','Einwegfilter','Sonstige'];
 var BEM=['Filterwechsel durchgeführt','Anlage auf Funktion geprüft','Sichtkontrolle zurückgesetzt','Reinraum (Pneumatikgehäuse) gereinigt'];
-var OFF=[RR,FVSV,FVSW,FASS,'Ein-/Ausschalter FVS defekt – tauschen'];
+var OFF=[RR,FVSV,FVSW,FASS,'Ein-/Ausschalter FVS defekt – tauschen','Absaugarme müssen gereinigt werden – erhöhte Brandgefahr','Funkenfallen sollten gereinigt werden – erhöhte Brandgefahr','Filter sollten bald getauscht werden'];
 var ARB=['Filterwechsel','Wartung','Service / Reparatur'];
 var app=document.getElementById('app'),bar=document.getElementById('bar'),syncEl=document.getElementById('sync');
 var esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-var today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
-var S={meta:{wareAU:'',serviceAU:'',pruefer:'Thorsten Fischedick',kundeName:'',ort:'',datum:today(),naechste:'12/2027',sigK:null,sigP:null,closed:false,updatedAt:0,dirty:false},reports:{},extra:[]};
-var view='list',cur=null,filt='alle',q='',idbOk=true,syncing=false,lastSync=0,syncErr='',urls={},API='',CODE='';
-// ---------- Speicher auf dem iPad (IndexedDB) ----------
-// iOS 14/15: indexedDB.open hängt manchmal – erst "aufwecken", dann mit Zeitlimit öffnen, sonst Ersatzspeicher
+var pad2=n=>String(n).padStart(2,'0');
+var today=()=>{const d=new Date();return pad2(d.getDate())+'.'+pad2(d.getMonth()+1)+'.'+d.getFullYear()};
+var nextYear=()=>{const d=new Date();return pad2(d.getMonth()+1)+'/'+(d.getFullYear()+1)};
+var de2iso=s=>{const m=String(s||'').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);return m?m[3]+'-'+pad2(m[2])+'-'+pad2(m[1]):''};
+function newState(){return {meta:{wareAU:'',serviceAU:'',pruefer:'Thorsten Fischedick',kundeName:'',ort:'',datum:today(),naechste:nextYear(),sigK:null,sigP:null,closed:false,updatedAt:0,dirty:false},reports:{},extra:[]}}
+var S=newState();
+// CFG: Kunden und Wartungen (vom Server, auf dem Gerät zwischengespeichert)
+var CFG={kunden:[],wartungen:[]},WID=null,serverOld=false;
+var DEV='',lastPull=0,view='home',cur=null,filt='alle',q='',idbOk=true,syncing=false,lastSync=0,syncErr='',urls={},API='',CODE='',editK=null;
+// ---------- Speicher auf dem iPad (IndexedDB + Ersatzspeicher) ----------
 function idbWake(){const ua=navigator.userAgent;if(!window.indexedDB||!indexedDB.databases||!/Safari/.test(ua)||/Chrome|Chromium|Android/.test(ua))return Promise.resolve();let t;return new Promise(res=>{const go=()=>{indexedDB.databases().then(res,res)};t=setInterval(go,100);go()}).then(()=>clearInterval(t))}
 var idbP=(async()=>{try{if(!window.indexedDB)throw 0;await Promise.race([idbWake(),new Promise(r=>setTimeout(r,1500))]);
  return await new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;clearTimeout(tm);if(!v)idbOk=false;res(v)};const tm=setTimeout(()=>fin(null),5000);
@@ -135,67 +144,143 @@ var url2blob=u=>{const pr=u.split(','),bin=atob(pr[1]),a=new Uint8Array(bin.leng
 async function lsGet(st,k){if(mem[st].has(k))return mem[st].get(k);try{const v=localStorage.getItem(lsKey(st,k));if(v==null)return undefined;return st==='photos'?url2blob(v):JSON.parse(v)}catch(e){return undefined}}
 async function lsPut(st,k,v){mem[st].set(k,v);try{localStorage.setItem(lsKey(st,k),st==='photos'?await blob2url(v):JSON.stringify(v))}catch(e){}}
 async function idbGet(d,store,key){return new Promise(r=>{try{const q=d.transaction(store).objectStore(store).get(key);q.onsuccess=()=>r(q.result);q.onerror=()=>r(undefined)}catch(e){r(undefined)}})}
+var isState=k=>k==='state'||String(k).indexOf('state_')===0;
 // liest Haupt- UND Ersatzspeicher; beim Bericht-Stand gewinnt der neueste
 async function iget(store,key){const d=await idbP;const a=d?await idbGet(d,store,key):undefined;const b=await lsGet(store,key);
- if(store==='kv'&&key==='state'&&a&&b)return (b.savedAt||0)>(a.savedAt||0)?b:a;return a!==undefined?a:b}
+ if(store==='kv'&&isState(key)&&a&&b)return (b.savedAt||0)>(a.savedAt||0)?b:a;return a!==undefined?a:b}
 async function iput(store,key,val){if(store==='kv')await lsPut(store,key,val);const d=await idbP;if(!d){if(store!=='kv')await lsPut(store,key,val);return}return new Promise(r=>{try{const t=d.transaction(store,'readwrite');t.objectStore(store).put(val,key);t.oncomplete=()=>r();t.onerror=()=>{r(store!=='kv'?lsPut(store,key,val):undefined)}}catch(e){r(store!=='kv'?lsPut(store,key,val):undefined)}})}
 async function idel(store,key){const d=await idbP;mem[store].delete(key);try{localStorage.removeItem(lsKey(store,key))}catch(e){}if(d){try{d.transaction(store,'readwrite').objectStore(store).delete(key)}catch(e){}}}
-var saveT,stateLoaded=false;function flush(){clearTimeout(saveT);if(!stateLoaded)return Promise.resolve();S.savedAt=Date.now();return iput('kv','state',JSON.parse(JSON.stringify(S)))}
+var stKey=wid=>'state_'+wid;
+var saveT,stateLoaded=false;
+function flush(){clearTimeout(saveT);if(!stateLoaded||!WID)return Promise.resolve();S.savedAt=Date.now();updW();return Promise.all([iput('kv',stKey(WID),JSON.parse(JSON.stringify(S))),saveCfg()])}
 function save(){clearTimeout(saveT);saveT=setTimeout(flush,250);paintSync();clearTimeout(syncT);syncT=setTimeout(syncAll,4000)}
+function saveCfg(){return iput('kv','cfg9',JSON.parse(JSON.stringify(CFG)))}
 window.addEventListener('pagehide',()=>{flush()});document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-var anlagen=()=>ANL.concat(S.extra);
+// ---------- Kunden & Wartungen ----------
+var K=kid=>CFG.kunden.find(k=>k.id===kid);
+var W=wid=>CFG.wartungen.find(w=>w.id===wid);
+var kName=k=>k?(k.kunde.kurz||k.kunde.name):'';
+function wsOf(kid){return CFG.wartungen.filter(w=>w.kid===kid).sort((a,b)=>String(b.datumIso).localeCompare(String(a.datumIso)))}
+// Zähler der aktuellen Wartung in die Übersicht schreiben
+function updW(){const w=W(WID);if(!w||!S.touched)return;const all=anlagen().filter(a=>!a.aus||S.reports[a.id]&&S.reports[a.id].status!=='offen'),f=all.filter(a=>S.reports[a.id]&&S.reports[a.id].status==='fertig').length,arb=all.filter(a=>S.reports[a.id]&&S.reports[a.id].status!=='offen').length,p=statePending(S);
+ const nw={anzahl:all.length,fertig:f,begonnen:arb,closed:!!S.meta.closed,wareAU:S.meta.wareAU,serviceAU:S.meta.serviceAU,datum:S.meta.datum,datumIso:de2iso(S.meta.datum)||w.datumIso,pend:p};
+ let ch=false;['anzahl','fertig','begonnen','closed','wareAU','serviceAU','datum','datumIso'].forEach(k=>{if(w[k]!==nw[k]){w[k]=nw[k];ch=true}});w.pend=p;w.local=true;
+ if(ch){w.updatedAt=Date.now();w.dirty=true}}
+function mergeCfg(srv){
+ (srv.kunden||[]).forEach(sk=>{const i=CFG.kunden.findIndex(k=>k.id===sk.id),lk=CFG.kunden[i];
+  if(i<0)CFG.kunden.push(sk);else if(!(lk.dirty&&(lk.updatedAt||0)>=(sk.updatedAt||0)))CFG.kunden[i]=sk});
+ (srv.wartungen||[]).forEach(sw=>{const i=CFG.wartungen.findIndex(w=>w.id===sw.id),lw=CFG.wartungen[i];
+  if(i<0)CFG.wartungen.push(sw);else if(lw.dirty)lw.ordnerUrl=sw.ordnerUrl||lw.ordnerUrl;else CFG.wartungen[i]=Object.assign({},lw,sw,{local:lw.local,pend:lw.pend})});
+ saveCfg()}
+// ---------- aktuelle Wartung ----------
+var anlagen=()=>ANL.concat(S.extra||[]);
 var A=id=>anlagen().find(a=>a.id===id);
 function R(id){if(!S.reports[id])S.reports[id]={id,status:'offen',arb:['Wartung'],c:{},nt:{},w:{},bem:[],bemT:'',off:[],offT:'',rr:'',welche:'Jetzt Nextfilter',stamm:{},photos:[],updatedAt:0,dirty:false};return S.reports[id]}
-function touch(r){r.updatedAt=Date.now();r.dirty=true;if(r.status==='offen')r.status='arbeit';save()}
-function touchMeta(){S.meta.updatedAt=Date.now();S.meta.dirty=true;save()}
+function touch(r){S.touched=true;r.updatedAt=Date.now();r.dirty=true;r.dev=DEV;if(r.status==='offen')r.status='arbeit';save()}
+function touchMeta(){S.touched=true;S.meta.updatedAt=Date.now();S.meta.dirty=true;save()}
+function touchK(k){k.updatedAt=Date.now();k.dirty=true;saveCfg();paintSync();clearTimeout(syncT);syncT=setTimeout(syncAll,3000)}
 var stamm=(a,r,k)=>{const v=r.stamm[k]!==undefined?r.stamm[k]:a[k];return v==null?'':v};
 var defects=r=>ALLIT.filter(i=>i.b.includes(r.c[i.k])).length;
 function secCount(r,s){const n=s.items.filter(i=>r.c[i.k]).length,b=s.items.filter(i=>i.b.includes(r.c[i.k])).length;return{n,t:s.items.length,b}}
+function useKunde(kid){KREC=K(kid);KUNDE=KREC?KREC.kunde:{};ANL=KREC?KREC.anlagen:[];LAST=KREC?(KREC.last||{}):{}}
+async function openW(wid){if(WID&&WID!==wid)await flush();const w=W(wid);if(!w)return;stateLoaded=false;
+ let st=await iget('kv',stKey(wid));S=newState();if(st&&st.meta){S=Object.assign(S,st);S.meta=Object.assign({},newState().meta,st.meta)}
+ WID=wid;useKunde(w.kid);if(!S.meta.ort&&KUNDE.ortKurz)S.meta.ort=KUNDE.ortKurz;if(!S.meta.datumManual&&!st)S.meta.datum=w.datum||today();
+ if(!st&&w.closed)S.meta.closed=true;if(!S.meta.wareAU&&w.wareAU)S.meta.wareAU=w.wareAU;if(!S.meta.serviceAU&&w.serviceAU)S.meta.serviceAU=w.serviceAU;
+ stateLoaded=true;await iput('kv','lastW',wid);document.title='Prüfbericht '+(KUNDE.kurz||KUNDE.name||'');view='list';cur=null;q='';filt='alle';window.scrollTo(0,0);render();lastPull=0;pullReports()}
 // ---------- Synchronisierung ----------
 var syncT;
 var to=(p,ms=25000)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),ms))]);
-var d2b=u=>{const bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:'image/png'})};
-var pending=()=>Object.values(S.reports).filter(r=>r.dirty).length+(S.meta.dirty?1:0);
+var statePending=st=>Object.values(st.reports||{}).filter(r=>r.dirty).length+(st.meta&&st.meta.dirty?1:0);
+var pending=()=>(WID?statePending(S):0)+CFG.wartungen.filter(w=>w.id!==WID&&w.pend).reduce((a,w)=>a+w.pend,0)+CFG.kunden.filter(k=>k.dirty).length+CFG.wartungen.filter(w=>w.dirty).length;
 function paintSync(){const p=pending(),on=navigator.onLine;let cls='',txt='';
- if(syncErr){cls='off';txt=syncErr}else if(!idbOk&&pending())txt='Ersatzspeicher aktiv – bald übertragen';
+ if(syncErr){cls='off';txt=syncErr}else if(!idbOk&&p)txt='Ersatzspeicher aktiv – bald übertragen';
  else if(!on){cls='off';txt=p?`Offline · ${p} auf dem Gerät gespeichert`:'Offline · alles gespeichert'}
  else if(p){cls='wait';txt=syncing?'Wird übertragen …':`${p} warten auf Übertragung`}
  else{cls='ok';txt=lastSync?'Übertragen '+new Date(lastSync).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'Alles übertragen'}
  syncEl.className='pill '+cls;syncEl.lastElementChild.textContent=txt}
 async function api(body){const r=await to(fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({code:CODE},body))}),60000);const j=await r.json();if(!j.ok)throw j;return j}
 var b2d=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(b)});
-async function upPhoto(r,p){if(p.up)return;const blob=await iget('photos',p.id);if(!blob){p.up=true;return}await api({type:'photo',id:p.id,rid:r.id,key:p.key,data:await b2d(blob)});p.up=true}
-async function syncAll(){if(syncing||!navigator.onLine||!API){paintSync();return}syncing=true;paintSync();
- try{for(const r of Object.values(S.reports)){if(!r.dirty)continue;const stamp=r.updatedAt;
-   for(const p of r.photos)await upPhoto(r,p);
-   const body=JSON.parse(JSON.stringify(r));delete body.dirty;body.anlage=A(r.id)||null;
-   await api({type:'report',id:r.id,report:body});if(r.updatedAt===stamp)r.dirty=false}
-  if(S.meta.dirty){const stamp=S.meta.updatedAt,m=JSON.parse(JSON.stringify(S.meta));delete m.dirty;m.extra=S.extra;m.kunde=KUNDE;
-   await api({type:'meta',meta:m});if(S.meta.updatedAt===stamp)S.meta.dirty=false}
-  lastSync=Date.now();syncErr='';iput('kv','state',JSON.parse(JSON.stringify(S)))}
+function wInfo(w){const k=K(w.kid);return {id:w.id,kid:w.kid,kundeName:k?k.kunde.name:w.kundeName,kurz:k?kName(k):w.kurz,datum:w.datum,datumIso:w.datumIso,wareAU:w.wareAU||'',serviceAU:w.serviceAU||'',anzahl:w.anzahl||0,fertig:w.fertig||0,begonnen:w.begonnen||0,closed:!!w.closed,updatedAt:w.updatedAt||0}}
+async function syncState(wid,st){const w=W(wid),extra={w:wid,wartung:w?wInfo(w):null};const kr=w&&K(w.kid);
+ for(const r of Object.values(st.reports)){if(!r.dirty)continue;const stamp=r.updatedAt;
+  for(const p of r.photos){if(p.up)continue;const blob=await iget('photos',p.id);if(blob)await api(Object.assign({type:'photo',id:p.id,rid:r.id,key:p.key,data:await b2d(blob)},extra));p.up=true}
+  const body=JSON.parse(JSON.stringify(r));delete body.dirty;body.anlage=(kr&&kr.anlagen.concat(st.extra||[]).find(a=>a.id===r.id))||null;body.kunde=kr?kr.kunde:null;
+  await api(Object.assign({type:'report',id:r.id,report:body},extra));if(r.updatedAt===stamp)r.dirty=false}
+ if(st.meta.dirty){const stamp=st.meta.updatedAt,m=JSON.parse(JSON.stringify(st.meta));delete m.dirty;m.extra=st.extra;m.kunde=kr?kr.kunde:null;
+  await api(Object.assign({type:'meta',meta:m,dev:DEV},extra));if(st.meta.updatedAt===stamp)st.meta.dirty=false}}
+async function syncAll(){if(syncing||!navigator.onLine||!API){paintSync();return}
+ if(serverOld){syncErr='Server noch nicht aktualisiert';paintSync();return}
+ syncing=true;paintSync();
+ try{for(const k of CFG.kunden){if(!k.dirty)continue;const stamp=k.updatedAt;const body=JSON.parse(JSON.stringify(k));delete body.dirty;await api({type:'kunde',kunde:body});if(k.updatedAt===stamp)k.dirty=false}
+  if(WID)updW();
+  for(const w of CFG.wartungen){if(!w.dirty)continue;const stamp=w.updatedAt;const j=await api({type:'wartung',wartung:wInfo(w)});if(j.ordner)w.ordnerUrl=j.ordner;if(w.updatedAt===stamp)w.dirty=false}
+  if(WID)await syncState(WID,S);
+  // ältere Wartungen mit offenen Einträgen (z. B. nach Wechsel offline)
+  for(const w of CFG.wartungen){if(w.id===WID||!w.pend)continue;const st=await iget('kv',stKey(w.id));if(!st){w.pend=0;continue}await syncState(w.id,st);st.savedAt=Date.now();await iput('kv',stKey(w.id),st);w.pend=statePending(st)}
+  lastSync=Date.now();syncErr='';if(WID){S.savedAt=Date.now();await iput('kv',stKey(WID),JSON.parse(JSON.stringify(S)))}await saveCfg();if(WID&&Date.now()-lastPull>60000)await pullReports()}
  catch(e){syncErr=e&&e.error==='code'?'Zugangscode ungültig':'';console.warn('Übertragung später erneut',e)}
- syncing=false;paintSync();if(view==='list'&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))renderList()}
+ syncing=false;paintSync();if((view==='list'||view==='home')&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))render()}
 window.addEventListener('online',()=>{paintSync();syncAll()});window.addEventListener('offline',paintSync);
 setInterval(syncAll,30000);
 // ---------- Fotos ----------
 async function shrink(file){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
  const sc=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
  return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',0.8))}catch(e){return file}finally{URL.revokeObjectURL(url)}}
-async function photoUrl(p){if(urls[p.id])return urls[p.id];const b=await iget('photos',p.id);if(b){urls[p.id]=URL.createObjectURL(b);return urls[p.id]}if(p.assetId)return '/_blob/'+p.assetId;return ''}
+async function photoUrl(p){if(urls[p.id])return urls[p.id];const b=await iget('photos',p.id);if(b){urls[p.id]=URL.createObjectURL(b);return urls[p.id]}return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="72"><rect width="96" height="72" fill="#e2e2dc"/><text x="48" y="40" font-size="11" text-anchor="middle" fill="#5f5f5b">Foto im Drive</text></svg>')}
 function paintPhotos(){document.querySelectorAll('img[data-pid]').forEach(async img=>{const r=S.reports[img.dataset.rid];const p=r&&r.photos.find(x=>x.id===img.dataset.pid);if(p)img.src=await photoUrl(p)})}
 function photoStrip(r,key){const ps=r.photos.filter(p=>p.key===key);return ps.length?`<div class="ph">${ps.map(p=>`<figure><img data-rid="${esc(r.id)}" data-pid="${esc(p.id)}" alt="Foto"><button data-a="delphoto" data-id="${esc(p.id)}" aria-label="Foto löschen">×</button></figure>`).join('')}</div>`:''}
 var photoBtn=(key,label)=>`<span class="btn sm photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${label}<input type="file" accept="image/*" data-photo="${esc(key)}" aria-label="${esc(label)}"></span>`;
 // ---------- Ansichten ----------
-function render(){if(view==='setup')return;if(view==='report'&&cur&&A(cur))renderReport();else if(view==='done')renderDone();else{view='list';renderList()}paintPhotos();paintSync()}
-function renderList(){const all=anlagen(),done=all.filter(a=>R(a.id).status==='fertig').length;
+function render(){if(view==='setup')return;
+ if(view==='home'||!WID&&view!=='kunde'){view=view==='kunde'?'kunde':'home'}
+ if(view==='home')renderHome();else if(view==='kunde')renderKunde();
+ else if(view==='report'&&cur&&A(cur))renderReport();else if(view==='done')renderDone();else{view='list';renderList()}paintPhotos();paintSync()}
+var homeBtn='<button class="btn sm" data-a="home">← Übersicht</button>';
+function wStatus(w){return w.closed?['fertig','Abgeschlossen']:(w.begonnen||w.fertig)?['arbeit','In Arbeit']:['offen','Geplant']}
+function renderHome(){document.getElementById('ht').innerHTML='<b>Nextfilter Prüfbericht</b>Kunden &amp; Wartungen';document.title='Nextfilter Prüfbericht';
+ const ws=CFG.wartungen.slice().sort((a,b)=>String(b.datumIso).localeCompare(String(a.datumIso)));
+ const ks=CFG.kunden.slice().sort((a,b)=>kName(a).localeCompare(kName(b),'de'));
+ app.innerHTML=`
+ ${serverOld?`<div class="note" style="margin-bottom:14px"><b>Der Server (Google Apps Script) ist noch nicht aktualisiert.</b> Du kannst trotzdem arbeiten – alles bleibt auf dem Gerät gespeichert und wird übertragen, sobald der Server aktualisiert ist.</div>`:''}
+ ${pending()?`<div class="note row" style="justify-content:space-between;margin-bottom:14px"><span><b>${pending()} ${pending()>1?'Einträge sind':'Eintrag ist'} noch nicht übertragen.</b></span><button class="btn sm dark" data-a="sendnow">Jetzt übertragen</button></div>`:''}
+ <div class="sh"><h1>Wartungen</h1></div>
+ <div class="card scroll" style="padding:4px 12px"><table><thead><tr><th>Datum</th><th>Kunde</th><th>Anlagen</th><th>Status</th><th></th></tr></thead><tbody>
+ ${ws.length?ws.map(w=>{const k=K(w.kid),s=wStatus(w);return `<tr><td style="white-space:nowrap"><b>${esc(w.datum||'')}</b>${w.wareAU?`<br><span class="muted">${esc(w.wareAU)}</span>`:''}</td><td>${esc(k?k.kunde.name:w.kundeName)}<br><span class="muted">${esc(k?k.kunde.ort:'')}</span></td><td style="white-space:nowrap">${w.fertig||0} von ${w.anzahl||(k?k.anlagen.length:0)} fertig</td><td><span class="st ${s[0]}">${s[1]}</span>${w.pend?`<br><span class="muted">${w.pend} nicht übertragen</span>`:''}</td><td style="text-align:right;white-space:nowrap">${w.ordnerUrl?`<a class="btn sm" href="${esc(w.ordnerUrl)}" target="_blank" rel="noopener">Drive</a> `:''}<button class="btn sm ${w.closed?'':'pri'}" data-a="openw" data-id="${esc(w.id)}">Öffnen</button></td></tr>`}).join(''):'<tr><td colspan="5" class="muted">Noch keine Wartungen.</td></tr>'}
+ </tbody></table></div>
+ <div class="sh" style="margin-top:26px"><h1>Kunden</h1><button class="btn" data-a="newk">+ Kunde hinzufügen</button></div>
+ <div class="grid">${ks.map(k=>{const last=wsOf(k.id)[0];return `<div class="card an" style="cursor:default;min-height:0">
+  <span class="nm">${esc(k.kunde.name)}</span><span class="ty">${esc(k.kunde.str)}, ${esc(k.kunde.ort)}${k.kunde.ap?' · '+esc(k.kunde.ap):''}</span>
+  <span class="ty">${k.anlagen.length} Anlage${k.anlagen.length===1?'':'n'} · letzte Wartung ${esc(last?last.datum:(k.kunde.letzte||'–'))}${k.dirty?' · <b>nicht übertragen</b>':''}</span>
+  <div class="row" style="margin-top:6px"><button class="btn sm pri" data-a="neww" data-id="${esc(k.id)}">Neue Wartung</button><button class="btn sm" data-a="openk" data-id="${esc(k.id)}">Kunde &amp; Anlagen</button></div></div>`}).join('')}</div>
+ <p class="muted" style="text-align:center;margin-top:24px">Version ${VERSION}</p>`;
+ bar.innerHTML=''}
+var KF=[['name','Firmenname'],['str','Straße'],['ort','PLZ und Ort'],['ap','Ansprechpartner'],['mail','E-Mail Ansprechpartner'],['kurz','Kurzname (für Übersicht und Ordner)'],['ortKurz','Ort für „Ort, Datum“']];
+var AF=[['name','Kundenbenennung'],['herst','Anlagenhersteller'],['typ','Hersteller-Typ'],['mnr','Maschinennummer'],['st','Art der Steuerung'],['kw','Leistung (kW)'],['n','Anzahl Ersatzfilter']];
+function renderKunde(){const k=K(editK);if(!k){view='home';return renderHome()}
+ document.getElementById('ht').innerHTML='<b>'+esc(k.kunde.name||'Neuer Kunde')+'</b>Kunde &amp; Anlagen';
+ app.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px">${homeBtn}<button class="btn pri" data-a="neww" data-id="${esc(k.id)}">Neue Wartung starten</button></div>
+ <section class="card"><div class="sh"><h2>Kundendaten</h2></div><div class="nums">${KF.map(([f,l])=>`<label class="l">${esc(l)}<input class="f" data-kf="${f}" value="${esc(k.kunde[f]||'')}"></label>`).join('')}</div></section>
+ <section class="card" style="margin-top:14px"><div class="sh"><h2>Anlagen (${k.anlagen.length})</h2><button class="btn sm" data-a="adda">+ Anlage hinzufügen</button></div>
+ <div class="scroll"><table><thead><tr><th>Benennung</th><th>Typ</th><th>Maschinennr.</th><th>Steuerung</th><th>kW</th><th>Filter</th><th></th></tr></thead><tbody>
+ ${k.anlagen.map(a=>`<tr><td><b>${esc(a.name)}</b>${a.aus?' <span class="muted">(ausgeblendet)</span>':''}</td><td>${esc(a.typ)}</td><td>${esc(a.mnr)}</td><td>${esc(a.st)}</td><td>${esc(a.kw)}</td><td>${esc(a.n)}</td><td><button class="btn sm" data-a="edita" data-id="${esc(a.id)}">Bearbeiten</button></td></tr>`).join('')||'<tr><td colspan="7" class="muted">Noch keine Anlagen – oben „+ Anlage hinzufügen“.</td></tr>'}
+ </tbody></table></div></section>
+ <section class="card" style="margin-top:14px"><div class="sh"><h2>Wartungen bei diesem Kunden</h2></div>${wsOf(k.id).map(w=>`<div class="item"><span class="il">${esc(w.datum)} · ${w.fertig||0} von ${w.anzahl||0} Anlagen fertig</span><button class="btn sm" data-a="openw" data-id="${esc(w.id)}">Öffnen</button></div>`).join('')||'<div class="muted">Noch keine Wartung mit der App.</div>'}</section>`;
+ bar.innerHTML=''}
+function anlModal(k,a){const isNew=!a;a=a||{herst:'TEKA',typ:(k.anlagen[0]||{}).typ||'',st:(k.anlagen[0]||{}).st||'',kw:(k.anlagen[0]||{}).kw||'',n:(k.anlagen[0]||{}).n||2};
+ modal(`<h2>${isNew?'Anlage hinzufügen':'Anlage bearbeiten'}</h2><div class="nums" style="margin-top:10px">${AF.map(([f,l])=>`<label class="l">${esc(l)}<input class="f" data-af="${f}" value="${esc(a[f]==null?'':a[f])}"></label>`).join('')}</div>
+  ${isNew?'':`<label class="row" style="margin-top:12px;gap:8px"><input type="checkbox" id="aaus" ${a.aus?'checked':''} style="width:22px;height:22px"> Anlage ausblenden (nicht mehr vorhanden – Daten bleiben erhalten)</label>`}`,d=>{
+  const v={};d.querySelectorAll('[data-af]').forEach(i=>{v[i.dataset.af]=i.value.trim()});if(!v.name){toast('Bitte eine Benennung eingeben');return false}
+  if(isNew){const na=Object.assign({id:'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),l:[],dp:'',ud:'',h:'',off:[]},v);k.anlagen.push(na);touchK(k);setTimeout(()=>{if(view==='kunde')render()},0);return na}
+  Object.assign(a,v);a.aus=d.querySelector('#aaus').checked;touchK(k);setTimeout(()=>{if(view==='kunde')render()},0)})}
+function renderList(){const all=anlagen().filter(a=>!a.aus||S.reports[a.id]),done=all.filter(a=>R(a.id).status==='fertig').length;
  document.getElementById('ht').innerHTML='<b>Wartung '+esc(KUNDE.kurz||KUNDE.name||'')+'</b>'+esc(S.meta.datum);
  const list=all.filter(a=>{const st=R(a.id).status;if(filt==='offen'&&st==='fertig')return false;if(filt==='fertig'&&st!=='fertig')return false;if(q&&!(a.name+' '+a.mnr+' '+a.typ).toLowerCase().includes(q.toLowerCase()))return false;return true});
  app.innerHTML=`
- <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:12px">
-  <div><h1>${done} von ${all.length} Anlagen fertig</h1><div class="muted">${esc(KUNDE.name)} · ${esc(KUNDE.ap)}</div></div>
-  <button class="btn dark" data-a="go" data-v="done">Abschluss &amp; Unterschrift</button>
- </div>
+ <div class="row" style="justify-content:space-between;margin-bottom:12px">${homeBtn}<button class="btn dark" data-a="go" data-v="done">Abschluss &amp; Unterschrift</button></div>
+ <div style="margin-bottom:12px"><h1>${done} von ${all.length} Anlagen fertig</h1><div class="muted">${esc(KUNDE.name)}${KUNDE.ap?' · '+esc(KUNDE.ap):''}</div></div>
+ ${serverOld?`<div class="note" style="margin-bottom:12px"><b>Server noch nicht aktualisiert.</b> Alles bleibt auf dem Gerät gespeichert und wird später übertragen.</div>`:''}
  ${pending()?`<div class="note row" style="justify-content:space-between;margin-bottom:12px"><span><b>${pending()} ${pending()>1?'Einträge sind':'Eintrag ist'} noch nicht übertragen.</b> Bitte mit Internet verbinden – die Daten kommen sonst nicht bei Nextfilter an.</span><button class="btn sm dark" data-a="sendnow">Jetzt übertragen</button></div>`:''}
  <div class="prog" style="margin-bottom:16px"><b style="width:${all.length?done/all.length*100:0}%"></b></div>
  <details class="card" style="margin-bottom:14px" ${S.meta.serviceAU?'':'open'}><summary style="font-weight:600;min-height:30px;cursor:pointer">Auftrag: Ware-AU ${esc(S.meta.wareAU||'–')} · Service-AU ${esc(S.meta.serviceAU||'–')}</summary>
@@ -211,12 +296,12 @@ function renderList(){const all=anlagen(),done=all.filter(a=>R(a.id).status==='f
  </div>
  <div class="grid">${list.map(a=>{const r=R(a.id),d=defects(r),cls=r.status;return `<button class="card an ${cls}" data-a="open" data-id="${esc(a.id)}">
   <div class="row" style="justify-content:space-between;width:100%;flex-wrap:nowrap"><span class="nm">${esc(stamm(a,r,'name'))}</span><span class="st ${cls}">${cls==='fertig'?'Fertig':cls==='arbeit'?'In Arbeit':'Offen'}</span></div>
-  <span class="ty">${esc(stamm(a,r,'typ'))} · ${esc(stamm(a,r,'st'))} · ${esc(stamm(a,r,'kw'))}kW</span>
+  <span class="ty">${esc(stamm(a,r,'typ'))} · ${esc(stamm(a,r,'st'))} · ${esc(stamm(a,r,'kw'))} kW</span>
   <span class="ty">${esc(stamm(a,r,'mnr'))}</span>
-  <span class="ty" style="margin-top:auto">${esc(stamm(a,r,'n'))} Filter${d?` · <b style="color:var(--bad)">${d} Mangel</b>`:''}${r.photos.length?` · ${r.photos.length} Foto${r.photos.length>1?'s':''}`:''}</span>
+  <span class="ty" style="margin-top:auto">${esc(stamm(a,r,'n'))} Filter${d?` · <b style="color:var(--bad)">${d} Mangel</b>`:''}${r.photos.length?` · ${r.photos.length} Foto${r.photos.length>1?'s':''}`:''}${r.dev&&r.dev!==DEV?' · <b>von anderem Gerät</b>':''}</span>
  </button>`}).join('')}
  <button class="card an" data-a="addanl" style="align-items:center;justify-content:center;border-style:dashed"><span style="font-size:30px;line-height:1">+</span><span class="nm" style="font-size:16px">Anlage hinzufügen</span></button></div>`;
- bar.innerHTML='';app.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center;margin-top:24px">Version 7</p>')}
+ bar.innerHTML='';app.insertAdjacentHTML('beforeend',`<p class="muted" style="text-align:center;margin-top:24px">Version ${VERSION}</p>`)}
 function optBtns(r,i){return `<div class="opts" role="group" aria-label="${esc(i.l)}">${i.o.map(o=>{const on=r.c[i.k]===o,cls=on?(i.b.includes(o)?'on b':o==='entfällt'?'on n':'on'):'';return `<button class="opt ${cls}" aria-pressed="${on}" data-a="set" data-k="${i.k}" data-v="${esc(o)}">${esc(o)}</button>`}).join('')}</div>`}
 function itemRow(r,i){const bad=i.b.includes(r.c[i.k]);let extra='';
  if(bad)extra=`<div class="defect"><input class="f" data-nt="${i.k}" value="${esc(r.nt[i.k]||'')}" placeholder="Mangel kurz beschreiben">${photoBtn(i.k,'Foto')}${photoStrip(r,i.k)}</div>`;
@@ -224,7 +309,7 @@ function itemRow(r,i){const bad=i.b.includes(r.c[i.k]);let extra='';
  if(i.k==='orig'&&r.c.orig==='Nein')extra=`<div style="flex-basis:100%"><label class="l">Wenn „Nein“ – welche?<input class="f" data-t="welche" value="${esc(r.welche)}"></label></div>`;
  return `<div class="item"><span class="il">${esc(i.l)}</span>${optBtns(r,i)}${extra}</div>`}
 var num=(r,k,l,hint)=>`<label class="l">${esc(l)}${hint?` <span class="hint">zuletzt ${esc(hint)}</span>`:''}<input class="f" inputmode="decimal" data-w="${k}" value="${esc(r.w[k]||'')}"></label>`;
-function renderReport(){const a=A(cur),r=R(cur),all=anlagen(),ix=all.findIndex(x=>x.id===cur);
+function renderReport(){const a=A(cur),r=R(cur),all=anlagen().filter(x=>!x.aus||S.reports[x.id]),ix=all.findIndex(x=>x.id===cur);
  document.getElementById('ht').innerHTML=`<b>${esc(stamm(a,r,'name'))}</b>${esc(stamm(a,r,'typ'))} · ${ix+1} von ${all.length}`;
  const nav=[['s0','Anlage'],...SECS.map(s=>[s.id,s.t.replace(/^\d+\. /,'')]),['s8','Menüpunkte'],['s9','Bemerkungen'],['sf','Fotos']];
  const navHtml=nav.map(([id,t])=>{const s=SECS.find(x=>x.id===id);let em='';if(s){const c=secCount(r,s);em=c.b?`<em class="bad">${c.b}</em>`:c.n===c.t?'<em class="ok">✓</em>':`<em>${c.n}/${c.t}</em>`}return `<button data-a="jump" data-v="${id}">${esc(t)}${em}</button>`}).join('');
@@ -234,6 +319,7 @@ function renderReport(){const a=A(cur),r=R(cur),all=anlagen(),ix=all.findIndex(x
  <div class="row">${prevDone?`<button class="btn sm" data-a="copyprev" data-id="${esc(prevDone.id)}">Wie „${esc(stamm(A(prevDone.id)||{},prevDone,'name'))}“ übernehmen</button>`:''}</div></div>
  <nav class="secnav" aria-label="Abschnitte">${navHtml}</nav>
  <section class="sec card" id="s0"><div class="sh"><h2>Anlage &amp; Arbeiten</h2></div>
+  ${r.dev&&r.dev!==DEV?`<div class="note" style="margin-bottom:10px"><b>Diese Anlage wurde auf einem anderen Gerät erfasst.</b> Änderungen hier überschreiben den dortigen Bericht.</div>`:''}
   ${a.hin?`<div class="note" style="margin-bottom:10px">${esc(a.hin)}</div>`:''}
   <div class="nums">
    <label class="l">Kundenbenennung<input class="f" data-s="name" value="${esc(stamm(a,r,'name'))}"></label>
@@ -249,7 +335,7 @@ function renderReport(){const a=A(cur),r=R(cur),all=anlagen(),ix=all.findIndex(x
   <div style="margin-top:14px" class="muted">Durchzuführende Arbeiten</div>
   <div class="chips" style="margin-top:6px">${ARB.map(x=>`<button class="chip ${r.arb.includes(x)?'on':''}" data-a="arb" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
   <div style="margin-top:14px" class="muted">Volumenstrom (bei geöffneten Ansaugstellen und 100 % Leistung)</div>
-  <div class="nums" style="margin-top:6px">${r.arb.includes('Filterwechsel')?num(r,'vol_vor','Vor Filterwechsel (m³/h)','')+num(r,'vol_nach','Nach Filterwechsel (m³/h)',''):num(r,'vol','Volumenstrom (m³/h)','')}</div>
+  <div class="nums" style="margin-top:6px">${r.arb.includes('Filterwechsel')?num(r,'vol_vor','Vor Filterwechsel (m/s)','')+num(r,'vol_nach','Nach Filterwechsel (m/s)',''):num(r,'vol','Volumenstrom (m/s)','')}</div>
   <label class="l" style="margin-top:12px">Bemerkung / Sonstiges zum Auftrag<input class="f" data-t="sonst" value="${esc(r.sonst||'')}"></label>
   ${(a.off&&a.off.length)||a.alt?`<div class="last" style="margin-top:14px"><b>Letztes Mal${KUNDE.letzte?' ('+esc(KUNDE.letzte)+')':''}:</b> ${a.alt?esc(a.alt)+' · ':''}${esc((a.off||[]).join(' · '))}</div>`:''}
  </section>
@@ -271,13 +357,12 @@ function renderReport(){const a=A(cur),r=R(cur),all=anlagen(),ix=all.findIndex(x
   <textarea class="f" data-t="offT" placeholder="Weitere offene Punkte">${esc(r.offT)}</textarea>
  </section>
  <section class="sec card" id="sf"><div class="sh"><h2>Fotos zur Anlage</h2>${photoBtn('_','Foto aufnehmen')}</div>${photoStrip(r,'_')||'<div class="muted">Noch keine allgemeinen Fotos. Fotos zu Mängeln hängen direkt am jeweiligen Punkt.</div>'}</section>`;
- // Sonderfall Rohrleitung-Knöpfe
  app.querySelectorAll('[data-k="__rr"]').forEach(b=>{const on=r.rr===b.dataset.v;b.className='opt '+(on?(b.dataset.v==='Ja'?'on b':b.dataset.v==='entfällt'?'on n':'on'):'');b.setAttribute('aria-pressed',on)});
  const nx=all[ix+1];
  bar.innerHTML=`<div class="bar"><button class="btn" data-a="nav" data-v="-1" ${ix>0?'':'disabled'}>← Vorherige</button>
   <span class="muted" style="text-align:center">${(()=>{const n=ALLIT.filter(i=>r.c[i.k]).length;return n+' von '+ALLIT.length+' Punkten'})()}</span>
   <button class="btn pri" data-a="finish">${r.status==='fertig'?(nx?'Weiter →':'Zur Übersicht'):'Anlage fertig'+(nx?' → nächste':'')}</button></div>`}
-function renderDone(){const all=anlagen(),m=S.meta;
+function renderDone(){const all=anlagen().filter(a=>!a.aus||S.reports[a.id]),m=S.meta;
  document.getElementById('ht').innerHTML='<b>Abschluss</b>'+esc(KUNDE.name);
  const rows=all.map(a=>{const r=R(a.id),offs=[...r.off,...(r.offT?[r.offT]:[])];return `<tr><td><b>${esc(stamm(a,r,'name'))}</b><br><span class="muted">${esc(stamm(a,r,'mnr'))}</span></td><td><span class="st ${r.status}">${r.status==='fertig'?'Fertig':r.status==='arbeit'?'In Arbeit':'Offen'}</span></td><td>${defects(r)||'–'}</td><td>${offs.length?esc(offs.join(' · ')):'–'}</td></tr>`}).join('');
  const nOpen=all.filter(a=>R(a.id).status!=='fertig').length;
@@ -286,7 +371,7 @@ function renderDone(){const all=anlagen(),m=S.meta;
  ${nOpen?`<div class="note" style="margin-bottom:12px">${nOpen} Anlage${nOpen>1?'n sind':' ist'} noch nicht als fertig markiert. Nicht gewartete Anlagen bekommen keinen Bericht.</div>`:''}
  <div class="card scroll"><table><thead><tr><th>Anlage</th><th>Status</th><th>Mängel</th><th>Noch zu veranlassen</th></tr></thead><tbody>${rows}</tbody></table></div>
  <div class="grid" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-  <div class="card"><h2 style="margin-bottom:8px">Unterschrift Kunde</h2><canvas class="pad" id="padK" aria-label="Unterschriftsfeld Kunde"></canvas>
+  <div class="card"><h2 style="margin-bottom:8px">Unterschrift Kunde <span class="muted" style="font-weight:400">(optional)</span></h2><canvas class="pad" id="padK" aria-label="Unterschriftsfeld Kunde"></canvas>
    <div class="row" style="margin-top:8px"><input class="f" data-m="kundeName" value="${esc(m.kundeName)}" placeholder="Name in Druckbuchstaben" style="flex:1"><button class="btn sm" data-a="clrpad" data-v="K">Löschen</button></div></div>
   <div class="card"><h2 style="margin-bottom:8px">Unterschrift Prüfer</h2><canvas class="pad" id="padP" aria-label="Unterschriftsfeld Prüfer"></canvas>
    <div class="row" style="margin-top:8px"><input class="f" data-m="pruefer" value="${esc(m.pruefer)}" style="flex:1"><button class="btn sm" data-a="clrpad" data-v="P">Löschen</button></div></div>
@@ -294,8 +379,7 @@ function renderDone(){const all=anlagen(),m=S.meta;
  <div class="nums card" style="margin-top:14px"><label class="l">Ort<input class="f" data-m="ort" value="${esc(m.ort)}"></label><label class="l">Datum<input class="f" data-m="datum" value="${esc(m.datum)}"></label><label class="l">Nächste Prüfung<input class="f" data-m="naechste" value="${esc(m.naechste)}"></label></div>
  <div class="card" style="margin-top:14px">${m.closed?`<b>Wartung abgeschlossen.</b> <span class="muted">Sobald oben „Alles übertragen“ steht, sind alle Daten bei Nextfilter angekommen.</span>`:`<button class="btn pri" data-a="close" style="width:100%">Wartung abschließen</button>`}
   <div class="row" style="margin-top:12px"><button class="btn dark sm" data-a="sendnow">Jetzt übertragen</button><span class="muted">überträgt alles, sobald Internet da ist (passiert auch automatisch)</span></div>
-  <div class="row" style="margin-top:12px"><button class="btn sm" data-a="backup">Notfall-Kopie der Daten (ohne Fotos)</button><span class="muted">kopiert alles in die Zwischenablage, z. B. für eine Mail an dich selbst</span></div>
-  <div class="row" style="margin-top:12px"><button class="btn sm" data-a="reset" style="border-color:var(--bad);color:var(--bad)">Alle Eingaben löschen (nach dem Testen)</button></div></div>`;
+  <div class="row" style="margin-top:12px"><button class="btn sm" data-a="backup">Notfall-Kopie der Daten (ohne Fotos)</button><span class="muted">kopiert alles in die Zwischenablage, z. B. für eine Mail an dich selbst</span></div></div>`;
  bar.innerHTML='';setupPad('padK','sigK');setupPad('padP','sigP')}
 function setupPad(id,key){const c=document.getElementById(id);if(!c)return;const dpr=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.lineWidth=2.4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#111';
  if(S.meta[key]){const img=new Image();img.onload=()=>x.drawImage(img,0,0,w,h);img.src=S.meta[key]}
@@ -309,10 +393,28 @@ function setupPad(id,key){const c=document.getElementById(id);if(!c)return;const
   c.addEventListener('touchmove',e=>{e.preventDefault();if(!drawing)return;const p=pos(tp(e));x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(p[0],p[1]);x.stroke();last=p},{passive:false});
   c.addEventListener('touchend',end)}}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
-function modal(html,onOk){const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card">${html}<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-x="no">Abbrechen</button><button class="btn pri" data-x="ok">OK</button></div></div>`;document.body.appendChild(d);
- d.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x==='ok'&&onOk(d)===false)return;d.remove()});const f=d.querySelector('input');if(f)f.focus()}
+function modal(html,onOk){const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card" style="max-height:92vh;overflow:auto">${html}<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-x="no">Abbrechen</button><button class="btn pri" data-x="ok">OK</button></div></div>`;document.body.appendChild(d);
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x==='ok'){const res=onOk(d);if(res===false)return;d.remove();if(res&&res.then)return;return}d.remove()});const f=d.querySelector('input');if(f)f.focus()}
 // ---------- Aktionen ----------
 var act={
+ home:async()=>{await flush();view='home';cur=null;window.scrollTo(0,0);render()},
+ openw:d=>openW(d.id),
+ openk:d=>{editK=d.id;view='kunde';window.scrollTo(0,0);render()},
+ newk:()=>modal(`<h2>Kunde hinzufügen</h2><div class="nums" style="margin-top:10px">${KF.map(([f,l])=>`<label class="l">${esc(l)}<input class="f" data-kf2="${f}"></label>`).join('')}</div>`,d=>{
+  const v={};d.querySelectorAll('[data-kf2]').forEach(i=>{v[i.dataset.kf2]=i.value.trim()});if(!v.name){toast('Bitte den Firmennamen eingeben');return false}
+  if(!v.kurz)v.kurz=v.name.replace(/\s+(GmbH|AG|KG|& Co\.?|Co\.|mbH|Ltd\.?|e\.K\.).*$/i,'').trim()+(v.ort?' '+v.ort.replace(/^\d+\s*/,''):'');
+  if(!v.ortKurz)v.ortKurz=(v.ort||'').replace(/^\d+\s*/,'');
+  const id='k'+Date.now().toString(36);v.id=id;const k={id,kunde:v,anlagen:[],last:{}};CFG.kunden.push(k);touchK(k);editK=id;view='kunde';window.scrollTo(0,0);render();toast('Kunde angelegt – jetzt die Anlagen hinzufügen')}),
+ adda:()=>{anlModal(K(editK),null)},
+ edita:d=>{const k=K(editK);anlModal(k,k.anlagen.find(a=>a.id===d.id))},
+ neww:d=>{const k=K(d.id);if(!k)return;const open=wsOf(k.id).find(w=>!w.closed);
+  modal(`<h2>Neue Wartung</h2><p class="muted" style="margin-top:0">${esc(k.kunde.name)} · ${k.anlagen.length} Anlagen</p>
+  ${open?`<div class="note" style="margin-bottom:10px">Es gibt schon eine offene Wartung vom ${esc(open.datum)}. Wenn du die meinst: Abbrechen und dort „Öffnen“.</div>`:''}
+  ${k.anlagen.length?'':'<div class="note" style="margin-bottom:10px">Dieser Kunde hat noch keine Anlagen. Du kannst sie auch während der Wartung hinzufügen.</div>'}
+  <div class="nums"><label class="l">Datum<input class="f" id="wd" value="${today()}"></label><label class="l">Ware-AU<input class="f" id="wa" placeholder="z. B. AB-26…"></label><label class="l">Service-AU<input class="f" id="ws" placeholder="z. B. AB-26…"></label></div>`,dlg=>{
+   const datum=dlg.querySelector('#wd').value.trim()||today(),iso=de2iso(datum)||new Date().toISOString().slice(0,10);
+   const w={id:'w-'+k.id+'-'+iso+'-'+Math.random().toString(36).slice(2,6),kid:k.id,kundeName:k.kunde.name,kurz:kName(k),datum,datumIso:iso,wareAU:dlg.querySelector('#wa').value.trim(),serviceAU:dlg.querySelector('#ws').value.trim(),anzahl:k.anlagen.filter(a=>!a.aus).length,fertig:0,closed:false,updatedAt:Date.now(),dirty:true,local:true};
+   CFG.wartungen.push(w);saveCfg();openW(w.id);syncAll()})},
  go:d=>{view=d.v;window.scrollTo(0,0);render()},
  filt:d=>{filt=d.v;render()},
  open:d=>{cur=d.id;view='report';window.scrollTo(0,0);render()},
@@ -326,30 +428,44 @@ var act={
  bem:d=>{const r=R(cur);r.bem=r.bem.includes(d.v)?r.bem.filter(x=>x!==d.v):[...r.bem,d.v];touch(r);keep(render)},
  off:d=>{const r=R(cur);r.off=r.off.includes(d.v)?r.off.filter(x=>x!==d.v):[...r.off,d.v];touch(r);keep(render)},
  copyprev:d=>{const src=S.reports[d.id],r=R(cur);r.c=Object.assign({},src.c);ALLIT.forEach(i=>{if(i.b.includes(r.c[i.k]))r.c[i.k]=undefined});r.arb=[...src.arb];r.bem=[...src.bem];r.off=[...src.off];r.rr=src.rr;touch(r);render();toast('Übernommen – Mängel bitte neu prüfen')},
- nav:d=>{const all=anlagen(),ix=all.findIndex(x=>x.id===cur),n=all[ix+Number(d.v)];if(n){cur=n.id;window.scrollTo(0,0);render()}},
- finish:()=>{const r=R(cur),all=anlagen(),ix=all.findIndex(x=>x.id===cur);if(r.status!=='fertig'){r.status='fertig';touch(r);toast('Gespeichert ✓')}
+ nav:d=>{const all=anlagen().filter(x=>!x.aus||S.reports[x.id]),ix=all.findIndex(x=>x.id===cur),n=all[ix+Number(d.v)];if(n){cur=n.id;window.scrollTo(0,0);render()}},
+ finish:()=>{const r=R(cur),all=anlagen().filter(x=>!x.aus||S.reports[x.id]),ix=all.findIndex(x=>x.id===cur);if(r.status!=='fertig'){r.status='fertig';touch(r);toast('Gespeichert ✓')}
   const nx=all.slice(ix+1).find(x=>R(x.id).status!=='fertig')||all[ix+1];if(nx){cur=nx.id;window.scrollTo(0,0);render()}else act.go({v:'list'})},
  delphoto:d=>{const r=R(cur);if(!r)return;r.photos=r.photos.filter(p=>p.id!==d.id);idel('photos',d.id);touch(r);keep(render)},
- addanl:()=>modal(`<h2>Anlage hinzufügen</h2><div class="nums" style="margin-top:10px"><label class="l">Kundenbenennung<input class="f" id="nn"></label><label class="l">Hersteller-Typ<input class="f" id="nt" value="FilterCube 2H + FVS"></label><label class="l">Maschinennummer<input class="f" id="nm"></label></div>`,d=>{const name=d.querySelector('#nn').value.trim();if(!name)return false;const a={id:'x'+Date.now().toString(36),name,typ:d.querySelector('#nt').value.trim(),mnr:d.querySelector('#nm').value.trim(),st:CU3,kw:'4,0',n:2,l:[],dp:'',ud:'',h:'',off:[]};S.extra.push(a);touchMeta();cur=a.id;view='report';render()}),
+ addanl:()=>{const k=KREC;if(!k)return;const n0=k.anlagen.length;anlModal(k,null);
+  // nach dem Anlegen direkt öffnen
+  const t=setInterval(()=>{if(!document.querySelector('.modal')){clearInterval(t);if(k.anlagen.length>n0){ANL=k.anlagen;cur=k.anlagen[k.anlagen.length-1].id;view='report';updW();flush();window.scrollTo(0,0);render()}}},150)},
  clrpad:d=>{S.meta['sig'+d.v]=null;S.meta['sig'+d.v+'Asset']=null;touchMeta();render()},
- close:()=>{if(!S.meta.sigK)return toast('Bitte zuerst den Kunden unterschreiben lassen');S.meta.closed=true;touchMeta();render();syncAll()},
- reset:()=>modal('<h2>Alle Eingaben löschen?</h2><p class="muted">Löscht alle Berichte, Fotos und Unterschriften auf diesem Gerät. Bereits übertragene Dateien im Google Drive bleiben. Die 22 Anlagen bleiben. Nur zum Zurücksetzen nach dem Testen.</p>',()=>{const ids=Object.keys(S.reports);ids.forEach(id=>{(S.reports[id].photos||[]).forEach(p=>idel('photos',p.id));});S.reports={};S.meta=Object.assign(S.meta,{wareAU:'',serviceAU:'',kundeName:'',sigK:null,sigP:null,sigKAsset:null,sigPAsset:null,closed:false,datumManual:false,datum:today()});touchMeta();view='list';render();toast('Zurückgesetzt')}),
- sendnow:async()=>{if(!navigator.onLine)return toast('Kein Internet – wird später automatisch übertragen');await syncAll();toast(pending()?'Noch nicht alles übertragen – versucht es erneut':'Alles übertragen ✓')},
- backup:async()=>{const data=JSON.stringify({kunde:KUNDE,meta:Object.assign({},S.meta,{sigK:undefined,sigP:undefined}),anlagen:anlagen(),reports:S.reports});try{await navigator.clipboard.writeText(data);toast('Kopiert')}catch(e){toast('Kopieren nicht möglich')}}
+ close:()=>{const fin=()=>{S.meta.closed=true;touchMeta();render();syncAll()};if(!S.meta.sigK)return modal('<h2>Ohne Kundenunterschrift abschließen?</h2><p class="muted">Die Berichte werden dann ohne Unterschrift des Kunden erstellt.</p>',()=>{fin()});fin()},
+ sendnow:async()=>{if(!navigator.onLine)return toast('Kein Internet – wird später automatisch übertragen');if(serverOld)return toast('Server noch nicht aktualisiert – Daten bleiben auf dem Gerät');await syncAll();toast(pending()?'Noch nicht alles übertragen – versucht es erneut':'Alles übertragen ✓')},
+ backup:async()=>{const data=JSON.stringify({wartung:W(WID),kunde:KUNDE,meta:Object.assign({},S.meta,{sigK:undefined,sigP:undefined}),anlagen:anlagen(),reports:S.reports});try{await navigator.clipboard.writeText(data);toast('Kopiert')}catch(e){toast('Kopieren nicht möglich')}}
 };
 function keep(fn){const y=window.scrollY;fn();window.scrollTo(0,y)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=act[b.dataset.a];if(f){e.preventDefault();f(b.dataset)}});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='q'){q=t.value;const p=t.selectionStart;renderList();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p);return}
+ if(t.dataset.kf!==undefined){const k=K(editK);if(!k)return;k.kunde[t.dataset.kf]=t.value;touchK(k);return}
  if(t.dataset.m!==undefined){S.meta[t.dataset.m]=t.value;if(t.dataset.m==='datum')S.meta.datumManual=true;touchMeta();return}
- if(!cur)return;const r=R(cur);
+ if(!cur||view!=='report')return;const r=R(cur);
  if(t.dataset.w!==undefined)r.w[t.dataset.w]=t.value;else if(t.dataset.nt!==undefined)r.nt[t.dataset.nt]=t.value;else if(t.dataset.t!==undefined)r[t.dataset.t]=t.value;else if(t.dataset.s!==undefined)r.stamm[t.dataset.s]=t.value;else return;
  touch(r)});
 document.addEventListener('change',async e=>{const t=e.target;if(t.dataset.photo===undefined||!t.files||!t.files.length)return;const r=R(cur);
  for(const f of t.files){const blob=await shrink(f),id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await iput('photos',id,blob);r.photos.push({id,key:t.dataset.photo,assetId:null})}
  touch(r);keep(render);toast('Foto gespeichert')});
+// Berichte anderer Geräte für die offene Wartung holen (nur solche, die hier nicht gerade bearbeitet werden)
+async function pullReports(){if(!API||!navigator.onLine||!WID||serverOld)return;lastPull=Date.now();const wid=WID;
+ try{const r=await to(fetch(API+'?action=reports&w='+encodeURIComponent(wid)+'&code='+encodeURIComponent(CODE)),30000);const j=await r.json();if(!j.ok||!j.reports||WID!==wid)return;let ch=false;
+  Object.keys(j.reports).forEach(id=>{const x=j.reports[id],l=S.reports[id];if(!x||!x.id)return;
+   if(!l||(!l.dirty&&(x.updatedAt||0)>(l.updatedAt||0))){const c=JSON.parse(JSON.stringify(x));delete c.anlage;delete c.kunde;c.dirty=false;(c.photos||[]).forEach(p=>{p.up=true});S.reports[id]=c;ch=true}});
+  if(ch){flush();if(view==='list'&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))renderList()}}catch(e){}}
 // ---------- Verbindung & Start ----------
-function applyConfig(cfg){KUNDE=cfg.kunde||{};if(!S.meta.ort&&KUNDE.ortKurz)S.meta.ort=KUNDE.ortKurz;ANL=cfg.anlagen||[];LAST=cfg.last||{};document.title='Prüfbericht '+(KUNDE.kurz||KUNDE.name||'')}
+function seedCfg(){const c=JSON.parse(JSON.stringify(SEED));c.wartungen.forEach(w=>{w.local=false});return c}
+async function loadServer(){if(!API||!navigator.onLine)return false;
+ try{const r=await to(fetch(API+'?action=config&v='+VERSION+'&code='+encodeURIComponent(CODE)),30000);const j=await r.json();
+  if(!j.ok){if(j.error==='code'){syncErr='Zugangscode ungültig';paintSync()}return false}
+  if(!j.kunden){serverOld=true;paintSync();if(view==='home'||view==='list')render();return true}
+  serverOld=false;if(syncErr==='Server noch nicht aktualisiert')syncErr='';mergeCfg(j);if(WID)useKunde(W(WID)?W(WID).kid:null);
+  if((view==='home'||view==='list')&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))render();syncAll();return true}catch(e){return false}}
 function renderSetup(msg,sid,code){view='setup';document.getElementById('ht').innerHTML='<b>Nextfilter Prüfbericht</b>Einrichtung';bar.innerHTML='';
  app.innerHTML=`<div class="card" style="max-width:520px;margin:30px auto"><h1>Willkommen</h1><p class="muted">Bitte den Link von Nextfilter verwenden oder Server-ID und Zugangscode eingeben. Dafür braucht das Gerät einmal Internet.</p>
  ${msg?`<div class="note" style="margin-bottom:10px">${esc(msg)}</div>`:''}
@@ -357,19 +473,33 @@ function renderSetup(msg,sid,code){view='setup';document.getElementById('ht').in
  <label class="l" style="margin-top:10px">Zugangscode<input class="f" id="code" value="${esc(code||'')}" autocapitalize="off" autocorrect="off"></label>
  <button class="btn pri" data-a="connect" style="width:100%;margin-top:14px">Verbinden</button></div>`}
 async function connect(sid,code){const url='https://script.google.com/macros/s/'+encodeURIComponent(sid)+'/exec';
- try{const r=await to(fetch(url+'?action=config&code='+encodeURIComponent(code)),30000);const j=await r.json();
+ try{const r=await to(fetch(url+'?action=config&v='+VERSION+'&code='+encodeURIComponent(code)),30000);const j=await r.json();
   if(!j.ok)return renderSetup(j.error==='code'?'Zugangscode falsch.':'Verbindung fehlgeschlagen.',sid,code);
-  API=url;CODE=code;applyConfig(j.data);await iput('kv','conn',{api:url,code,sid});await iput('kv','config',j.data);
+  API=url;CODE=code;await iput('kv','conn',{api:url,code,sid});
+  if(j.kunden){serverOld=false;mergeCfg(j)}else serverOld=true;
   try{history.replaceState(null,'',location.pathname+'?s='+encodeURIComponent(sid)+'&c='+encodeURIComponent(code))}catch(e){}
-  view='list';render();toast('Verbunden ✓')}
+  view='home';render();toast('Verbunden ✓');syncAll()}
  catch(e){renderSetup(navigator.onLine?'Server nicht erreichbar. Server-ID prüfen.':'Kein Internet. Für die Einrichtung wird einmal Internet gebraucht.',sid,code)}}
 act.connect=()=>{let sid=document.getElementById('sid').value.trim(),code=document.getElementById('code').value.trim();const m1=sid.match(/[?&]s=([^&]+)/),m2=sid.match(/[?&]c=([^&]+)/);if(m1){if(m2&&!code)code=decodeURIComponent(m2[1]);sid=decodeURIComponent(m1[1])}else{const m3=sid.match(/macros\/s\/([^/]+)/);if(m3)sid=m3[1]}if(!sid||!code)return toast('Bitte beides eingeben');app.innerHTML='<p class="muted">Verbinde …</p>';connect(sid,code)};
-(async()=>{window.__step='speicher';const st=await iget('kv','state');window.__step='start';if(st&&st.meta){S=Object.assign(S,st);S.meta=Object.assign({},S.meta,st.meta)}stateLoaded=true;if(!S.meta.datumManual)S.meta.datum=today();
+(async()=>{window.__step='speicher';
+ // Kunden/Wartungen vom Gerät, sonst Startdaten
+ const cfg=await iget('kv','cfg9');CFG=cfg&&cfg.kunden?cfg:seedCfg();
+ // Startdaten ergänzen (z. B. neuer Kunde in neuer App-Version)
+ seedCfg().kunden.forEach(k=>{if(!K(k.id))CFG.kunden.push(k)});seedCfg().wartungen.forEach(w=>{if(!W(w.id))CFG.wartungen.push(w)});
+ // Übernahme aus Version 7/8: bisherige Adient-Wartung (alter Speicher bleibt unangetastet)
+ window.__step='uebernahme';
+ const old=await iget('kv','state'),mig=await iget('kv',stKey(ADIENT_WID));
+ if(old&&old.meta&&!mig){old.savedAt=Date.now();await iput('kv',stKey(ADIENT_WID),JSON.parse(JSON.stringify(old)));const w=W(ADIENT_WID);if(w){w.local=true;w.pend=statePending(old)}}
+ else if(mig){const w=W(ADIENT_WID);if(w){w.local=true;w.pend=statePending(mig)}}
+ await saveCfg();stateLoaded=true;
  const qs={};location.search.slice(1).split('&').forEach(kv=>{const i=kv.indexOf('=');if(i>0)qs[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))});
- window.__step='verbindung';const conn=await iget('kv','conn'),cfg=await iget('kv','config');window.__step='anzeige';
+ window.__step='verbindung';DEV=await iget('kv','dev');if(!DEV){DEV='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await iput('kv','dev',DEV)}const conn=await iget('kv','conn');window.__step='anzeige';
  if(qs.s&&qs.c&&(!conn||conn.sid!==qs.s||conn.code!==qs.c)){app.innerHTML='<p class="muted">Verbinde …</p>';return connect(qs.s,qs.c)}
- if(conn&&cfg){try{if(!qs.s)history.replaceState(null,'',location.pathname+'?s='+encodeURIComponent(conn.sid)+'&c='+encodeURIComponent(conn.code))}catch(e){}API=conn.api;CODE=conn.code;applyConfig(cfg);render();syncAll();
-  if(navigator.onLine)fetch(API+'?action=config&code='+encodeURIComponent(CODE)).then(r=>r.json()).then(j=>{if(j.ok){iput('kv','config',j.data);applyConfig(j.data);if(view==='list')render()}}).catch(()=>{});return}
+ if(conn){try{if(!qs.s)history.replaceState(null,'',location.pathname+'?s='+encodeURIComponent(conn.sid)+'&c='+encodeURIComponent(conn.code))}catch(e){}API=conn.api;CODE=conn.code;
+  // zuletzt geöffnete, noch offene Wartung wieder öffnen
+  const lw=await iget('kv','lastW'),w=lw&&W(lw);
+  if(w&&!w.closed)await openW(lw);else{view='home';render()}
+  loadServer();return}
  renderSetup('',qs.s,qs.c)})();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 })();
